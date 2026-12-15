@@ -1,0 +1,1918 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Chùa Ếch Online ($FROG) — Sân khấu Live</title>
+<meta name="theme-color" content="#0b1a12" />
+<link rel="manifest" href="/manifest.json" />
+<link rel="icon" href="/favicon.png" />
+<link rel="apple-touch-icon" href="/icon-192.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="Chùa Ếch" />
+<style>
+  :root{
+    --gold:#fbbf24; --gold-2:#f59e0b; --green:#22c55e; --green-d:#15803d;
+    --ink:#07160e; --cream:#fff7e6; --red:#dc2626;
+    --safe-bottom:180px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{width:100%;height:100%;overflow:hidden;background:#000;
+    font-family:"Segoe UI Variable","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+    color:var(--cream);-webkit-font-smoothing:antialiased;user-select:none}
+
+  /* ===== Khung 1080x1920, tu co gian vua man hinh / vua nguon OBS ===== */
+  #fit{position:fixed;inset:0;overflow:hidden;background:#000}
+  #wrap{position:absolute;left:50%;top:50%;width:1080px;height:1920px;
+    transform:translate(-50%,-50%) scale(1);transform-origin:center center;overflow:hidden;
+    background:
+      radial-gradient(1200px 900px at 50% 18%, #1c4d33 0%, #103022 45%, #08180f 100%);
+  }
+
+  /* ===== Nen chua ===== */
+  .bg-layer{position:absolute;inset:0;pointer-events:none}
+  .pillar{position:absolute;top:0;width:118px;height:1400px;border-radius:0 0 18px 18px;
+    background:linear-gradient(180deg,#7f2d12 0%,#9a3412 35%,#5c1f0c 100%);
+    box-shadow:inset -22px 0 40px rgba(0,0,0,.45), 0 0 60px rgba(0,0,0,.35)}
+  .pillar.l{left:-26px} .pillar.r{right:-26px}
+  .beam{position:absolute;top:0;left:0;right:0;height:150px;
+    background:linear-gradient(180deg,#9a3412,#7c2d12);
+    box-shadow:0 14px 40px rgba(0,0,0,.55)}
+  .beam::after{content:"";position:absolute;left:0;right:0;bottom:-26px;height:26px;
+    background:repeating-linear-gradient(90deg,#b45309 0 42px,#92400e 42px 84px)}
+  .lantern{position:absolute;top:322px;width:74px;height:104px;border-radius:50% 50% 46% 46%;
+    background:radial-gradient(circle at 36% 30%,#fecaca,#ef4444 55%,#991b1b);
+    box-shadow:0 0 70px 18px rgba(239,68,68,.35);animation:sway 5.5s ease-in-out infinite}
+  .lantern::before{content:"";position:absolute;left:50%;top:-54px;width:3px;height:54px;background:#fbbf24;transform:translateX(-50%)}
+  .lantern::after{content:"";position:absolute;left:50%;bottom:-30px;width:14px;height:34px;
+    background:linear-gradient(180deg,#fbbf24,transparent);transform:translateX(-50%);border-radius:3px}
+  .lantern.a{left:8px} .lantern.b{right:8px;animation-delay:-2.4s}
+  @keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+  .floor{position:absolute;left:0;right:0;bottom:0;height:640px;
+    background:linear-gradient(180deg,rgba(0,0,0,0) 0%,#0a1f14 28%,#061109 100%)}
+  #fx{position:absolute;inset:0;pointer-events:none}
+  /* Troi sao */
+  #stars,#stars2{position:absolute;left:0;top:0;width:2px;height:2px;border-radius:50%;pointer-events:none}
+  #stars{box-shadow:948px 1255px #fff, 764px 547px #fff, 283px 381px #fff, 13px 692px #fff, 1029px 949px #fff, 165px 684px #fff, 83px 776px #fff, 346px 925px #fff, 865px 321px #fff, 344px 487px #fff, 105px 227px #fff, 271px 1036px #fff, 129px 785px #fff, 208px 596px #fff, 419px 459px #fff, 863px 179px #fff, 546px 429px #fff, 812px 575px #fff, 699px 88px #fff, 408px 10px #fff, 842px 112px #fff, 775px 1007px #fff, 284px 48px #fff, 484px 869px #fff, 229px 1222px #fff, 7px 248px #fff, 404px 415px #fff, 676px 16px #fff, 171px 272px #fff, 35px 1025px #fff, 173px 1173px #fff, 1017px 1100px #fff, 405px 860px #fff, 140px 815px #fff, 393px 1308px #fff, 191px 1187px #fff, 297px 353px #fff, 84px 110px #fff, 552px 1136px #fff, 305px 549px #fff, 70px 248px #fff, 824px 484px #fff, 331px 1251px #fff, 1034px 88px #fff, 749px 1069px #fff, 177px 711px #fff, 225px 1196px #fff, 748px 924px #fff, 430px 823px #fff, 407px 1176px #fff, 37px 776px #fff, 673px 1px #fff, 887px 228px #fff, 437px 454px #fff, 909px 552px #fff, 665px 181px #fff, 629px 1289px #fff, 583px 211px #fff, 1059px 112px #fff, 52px 781px #fff;animation:tw 4.2s ease-in-out infinite}
+  #stars2{width:3px;height:3px;box-shadow:877px 1018px #bae6fd, 708px 508px #bae6fd, 135px 870px #bae6fd, 472px 196px #bae6fd, 821px 1044px #bae6fd, 763px 1147px #bae6fd, 756px 284px #bae6fd, 594px 350px #bae6fd, 530px 60px #bae6fd, 103px 353px #bae6fd, 538px 336px #bae6fd, 246px 1242px #bae6fd, 303px 24px #bae6fd, 99px 124px #bae6fd, 922px 427px #bae6fd, 796px 602px #bae6fd, 30px 726px #bae6fd, 583px 288px #bae6fd, 984px 1150px #bae6fd, 568px 281px #bae6fd, 177px 1138px #bae6fd, 606px 241px #bae6fd, 134px 860px #bae6fd, 924px 291px #bae6fd, 784px 1204px #bae6fd, 346px 561px #bae6fd, 1012px 714px #bae6fd, 203px 99px #bae6fd, 566px 1083px #bae6fd, 262px 354px #bae6fd, 172px 332px #bae6fd, 455px 26px #bae6fd, 415px 360px #bae6fd, 970px 935px #bae6fd;animation:tw 6.5s ease-in-out infinite reverse;opacity:.7}
+  @keyframes tw{0%,100%{opacity:.25}50%{opacity:.9}}
+  /* Tia sang thieng tu tren cao */
+  #rays{position:absolute;left:50%;top:560px;width:1240px;height:1240px;transform:translateX(-50%);
+    pointer-events:none;opacity:.15;filter:blur(16px);animation:spin 80s linear infinite;
+    background:repeating-conic-gradient(from 0deg at 50% 50%,
+      rgba(186,230,253,.8) 0deg 2.4deg, rgba(186,230,253,0) 2.4deg 15deg);
+    -webkit-mask-image:radial-gradient(circle at 50% 50%, #000 0%, #000 34%, transparent 72%);
+    mask-image:radial-gradient(circle at 50% 50%, #000 0%, #000 34%, transparent 72%)}
+  /* Suong mo troi ngang */
+  .mist{position:absolute;border-radius:50%;pointer-events:none;filter:blur(42px);opacity:.16;
+    background:radial-gradient(circle,#bae6fd 0%,rgba(186,230,253,0) 70%)}
+  .m1{left:-240px;top:980px;width:760px;height:300px;animation:drift 44s linear infinite}
+  .m2{left:620px;top:1120px;width:820px;height:260px;animation:drift 62s linear infinite reverse;opacity:.12}
+  @keyframes drift{0%{transform:translateX(-120px)}50%{transform:translateX(160px)}100%{transform:translateX(-120px)}}
+
+  /* ===== 1) TOP BAR — 15% (0 → 288px) ===== */
+  #top{position:absolute;left:0;right:0;top:0;height:288px;padding:22px 34px 0;z-index:30}
+  .brandrow{display:flex;align-items:center;gap:16px}
+  .logo{display:flex;align-items:center;gap:14px;padding:10px 22px 10px 12px;border-radius:999px;
+    background:linear-gradient(135deg,rgba(6,20,12,.92),rgba(14,46,28,.92));
+    border:3px solid var(--gold);box-shadow:0 0 34px rgba(251,191,36,.35)}
+  .logo .em{font-size:46px;line-height:1;filter:drop-shadow(0 3px 6px rgba(0,0,0,.6))}
+  .logo .tx{font-size:38px;font-weight:900;letter-spacing:.5px;
+    background:linear-gradient(180deg,#fff7e6,#fbbf24);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .frogpill{padding:9px 20px;border-radius:999px;font-size:30px;font-weight:900;color:#06220f;
+    background:linear-gradient(135deg,#fde68a,#fbbf24);box-shadow:0 6px 18px rgba(0,0,0,.4)}
+  .status{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:22px;font-weight:700;
+    padding:8px 18px;border-radius:999px;background:rgba(0,0,0,.45);border:2px solid rgba(255,255,255,.14)}
+  .dot{width:16px;height:16px;border-radius:50%;background:#64748b;box-shadow:0 0 12px currentColor}
+  .dot.live{background:#ef4444;animation:pulse 1.3s infinite}
+  .dot.sim{background:#38bdf8}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+
+  .meritbox{margin-top:16px;display:flex;align-items:flex-end;gap:20px}
+  .meritlabel{font-size:23px;font-weight:800;letter-spacing:3px;color:#a7f3d0;text-transform:uppercase}
+  #merit{font-size:96px;font-weight:900;line-height:.92;letter-spacing:-1px;
+    background:linear-gradient(180deg,#fffbeb 0%,#fbbf24 60%,#f59e0b 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 4px 14px rgba(251,191,36,.45))}
+  #merit.bump{animation:bump .3s ease}
+  @keyframes bump{50%{transform:scale(1.07)}}
+  .bar{position:relative;flex:1;height:18px;margin-bottom:14px;border-radius:999px;
+    background:rgba(0,0,0,.5);border:2px solid rgba(251,191,36,.35);overflow:hidden}
+  .bar>i{position:absolute;inset:0;width:0;border-radius:999px;
+    background:linear-gradient(90deg,#34d399,#fbbf24);transition:width .5s cubic-bezier(.2,.8,.2,1);
+    box-shadow:0 0 18px rgba(251,191,36,.6)}
+  .goal{font-size:20px;font-weight:700;color:#fde68a;margin-bottom:12px;white-space:nowrap}
+
+  .top3{margin-top:14px;display:flex;gap:12px}
+  .t3{flex:1;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:16px;
+    background:linear-gradient(135deg,rgba(0,0,0,.55),rgba(20,60,38,.55));
+    border:2px solid rgba(251,191,36,.28);min-height:66px;overflow:hidden}
+  .t3 .rk{font-size:30px;flex:none}
+  .t3 .nm{font-size:24px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .t3 .mv{margin-left:auto;font-size:24px;font-weight:900;color:var(--gold);flex:none}
+  .t3.empty{opacity:.35}
+
+  /* ===== 2) CENTER STAGE — 55% (288 → 1344px) ===== */
+  #stage{position:absolute;left:0;right:0;top:288px;height:1056px;z-index:20}
+  #frog{position:absolute;left:50%;bottom:2px;width:908px;transform:translateX(-50%);
+    filter:drop-shadow(0 0 26px rgba(125,211,252,.55)) drop-shadow(0 26px 44px rgba(0,0,0,.6));
+    animation:breathe 3.8s ease-in-out infinite}
+  @keyframes breathe{
+    0%,100%{transform:translateX(-50%) translateY(0) scaleY(1)}
+    50%{transform:translateX(-50%) translateY(-9px) scaleY(1.014)}}
+  #halo{transform-box:fill-box;transform-origin:50% 50%;animation:spin 46s linear infinite}
+  #halo2{transform-box:fill-box;transform-origin:50% 50%;animation:spin 34s linear infinite reverse}
+  #halo3{transform-box:fill-box;transform-origin:50% 50%;animation:spin 90s linear infinite}
+  #halo,#halo2,#halo3{filter:drop-shadow(0 0 10px rgba(125,211,252,.8))}
+  .cand .flame{transform-box:fill-box;transform-origin:50% 100%;
+    animation:fl 1.1s ease-in-out infinite;animation-delay:var(--d,0s);
+    filter:drop-shadow(0 0 10px rgba(251,146,60,.95))}
+  @keyframes fl{0%,100%{transform:scale(1,1) translateX(0)}
+    35%{transform:scale(.88,1.18) translateX(-1.2px)}
+    70%{transform:scale(1.1,.9) translateX(1.2px)}}
+  .lant{transform-box:fill-box;transform-origin:50% 0%;
+    animation:sway2 4.8s ease-in-out infinite;animation-delay:var(--d,0s)}
+  @keyframes sway2{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+  .lotusS{transform-box:fill-box;transform-origin:50% 100%;
+    animation:bobS 3.4s ease-in-out infinite;animation-delay:var(--d,0s)}
+  @keyframes bobS{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-7px) scale(1.07)}}
+  #mouth{transform-box:fill-box;transform-origin:50% 0%}
+  #frog.talk #mouth{animation:talkA .2s ease-in-out infinite alternate}
+  @keyframes talkA{from{transform:scaleY(.7)}to{transform:scaleY(2.1)}}
+  #eyesClosed,#eyesOpen,#eyesLove,#eyesShock,#blush,#sweat,#mouthSmug,#mouthOpen{transition:opacity .16s}
+  /* LOVE */
+  #frog.emo-love #eyesClosed,#frog.emo-love #eyesOpen{opacity:0}
+  #frog.emo-love #eyesLove,#frog.emo-love #blush{opacity:1}
+  #frog.emo-love #eyesLove{animation:beat .5s ease-in-out infinite}
+  @keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
+  #eyesLove{transform-box:fill-box;transform-origin:50% 50%}
+  /* SHOCK */
+  #frog.emo-shock #eyesClosed,#frog.emo-shock #eyesOpen{opacity:0}
+  #frog.emo-shock #eyesShock,#frog.emo-shock #sweat,#frog.emo-shock #mouthOpen{opacity:1}
+  #frog.emo-shock #mouth{opacity:0}
+  #frog.emo-shock #sweat{animation:drip 1s ease-in infinite}
+  @keyframes drip{0%{transform:translateY(0);opacity:1}100%{transform:translateY(34px);opacity:0}}
+  #sweat{transform-box:fill-box;transform-origin:50% 0}
+  /* SMUG */
+  #frog.emo-smug #eyesClosed{opacity:1}
+  #frog.emo-smug #eyesOpen,#frog.emo-smug #mouth{opacity:0}
+  #frog.emo-smug #mouthSmug{opacity:1}
+  /* Khien + set */
+  #shield{transform-box:fill-box;transform-origin:50% 50%;transition:opacity .35s}
+  #shield.on{opacity:1;animation:spin 3.2s linear infinite}
+  #bolt{transform-box:fill-box;transform-origin:50% 0}
+  #bolt.go{animation:boltA .55s ease-out}
+  @keyframes boltA{0%{opacity:0}10%{opacity:1}25%{opacity:.2}40%{opacity:1}100%{opacity:0}}
+  #frog.talk #eyesClosed,#frog.wow #eyesClosed{opacity:0}
+  #frog.talk #eyesOpen,#frog.wow #eyesOpen{opacity:1}
+  #frog.nod{animation:nod .34s ease}
+  @keyframes nod{40%{transform:translateX(-50%) translateY(16px) scaleY(.975)}}
+  #frog.hype{animation:hype .5s ease}
+  @keyframes hype{25%{transform:translateX(-50%) translateY(-26px) scale(1.03)}60%{transform:translateX(-50%) translateY(6px)}}
+  #armG{transform-box:fill-box;transform-origin:88% 12%;transition:transform .09s ease-out}
+  #armG.swing{transform:rotate(-46deg)}
+  #moG{transform-box:fill-box;transform-origin:50% 100%}
+  #moG.hit{animation:mohit .22s ease}
+  @keyframes mohit{35%{transform:scale(1.1,.86) translateY(8px)}}
+  #ripple{opacity:0;transform-box:fill-box;transform-origin:50% 50%}
+  #ripple.go{animation:rip .55s ease-out}
+  @keyframes rip{0%{opacity:.85;transform:scale(.4)}100%{opacity:0;transform:scale(2.1)}}
+  .eyelid{transform-box:fill-box;transform-origin:50% 0%;transform:scaleY(0)}
+  .eyelid.blink{animation:blink .18s ease}
+  @keyframes blink{50%{transform:scaleY(1)}}
+  #aura{opacity:0;transition:opacity .4s}
+  #aura.on{opacity:1;animation:spin 7s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  /* Bong bong thoai */
+  #bubble{position:absolute;z-index:26;left:50%;top:26px;transform:translateX(-50%) scale(.9);
+    width:844px;min-height:140px;padding:22px 30px;border-radius:34px;opacity:0;
+    background:linear-gradient(180deg,#fffdf7,#fde9c4);color:#12301d;
+    border:5px solid var(--gold-2);box-shadow:0 20px 50px rgba(0,0,0,.55);
+    transition:opacity .22s ease, transform .22s cubic-bezier(.2,1.4,.4,1)}
+  #bubble.show{opacity:1;transform:translateX(-50%) scale(1)}
+  #bubble::after{content:"";position:absolute;left:50%;bottom:-32px;transform:translateX(-50%);
+    border:18px solid transparent;border-top-color:var(--gold-2)}
+  #bubble .who{font-size:28px;font-weight:900;color:#166534;display:flex;align-items:center;gap:10px}
+  #bubble .what{margin-top:6px;font-size:41px;font-weight:800;line-height:1.22;word-break:break-word}
+  #bubble.fortune{background:linear-gradient(180deg,#fff7ed,#fed7aa);border-color:#b45309}
+  #bubble.fortune .what{font-size:37px;font-style:italic}
+  #bubble.gift{background:linear-gradient(180deg,#fffbeb,#fde68a);border-color:#b45309}
+
+  /* Combo + hieu ung */
+  #golden{position:absolute;right:28px;top:18px;z-index:24;padding:10px 20px;border-radius:999px;
+    font-size:26px;font-weight:900;white-space:nowrap;
+    background:rgba(5,18,11,.72);border:3px solid rgba(251,191,36,.5);color:#fde68a}
+  #golden.on{background:linear-gradient(135deg,#f59e0b,#dc2626);border-color:#fff7e6;color:#fff;
+    animation:gpulse .9s ease-in-out infinite}
+  @keyframes gpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+  #goldveil{position:absolute;inset:0;z-index:12;pointer-events:none;opacity:0;transition:opacity .6s;
+    background:radial-gradient(circle at 50% 30%,rgba(251,191,36,.20),rgba(251,191,36,0) 65%);
+    box-shadow:inset 0 0 180px rgba(251,191,36,.35)}
+  #goldveil.on{opacity:1}
+
+  #combo{position:absolute;right:46px;top:220px;padding:14px 26px;border-radius:20px;opacity:0;
+    background:linear-gradient(135deg,#f59e0b,#dc2626);font-size:46px;font-weight:900;
+    box-shadow:0 10px 30px rgba(0,0,0,.5);transform:rotate(-7deg) scale(.7);transition:all .18s}
+  #combo.on{opacity:1;transform:rotate(-7deg) scale(1)}
+  .pop{position:absolute;font-size:46px;font-weight:900;color:var(--gold);pointer-events:none;
+    text-shadow:0 4px 10px rgba(0,0,0,.7);animation:pop 1.25s ease-out forwards}
+  @keyframes pop{0%{opacity:0;transform:translateY(0) scale(.6)}
+    18%{opacity:1;transform:translateY(-22px) scale(1.15)}
+    100%{opacity:0;transform:translateY(-210px) scale(.95)}}
+
+  /* Danh sach su kien nho ben trai */
+  #feed{position:absolute;left:24px;top:306px;width:384px;display:flex;flex-direction:column;gap:9px;z-index:21}
+  .fi{padding:9px 14px;border-radius:13px;font-size:21px;font-weight:700;
+    background:rgba(5,18,11,.62);border-left:6px solid var(--green);
+    animation:slidein .3s ease;backdrop-filter:blur(3px);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .fi.g{border-left-color:var(--gold);color:#fde68a}
+  .fi.f{border-left-color:#f97316;color:#fed7aa}
+  @keyframes slidein{from{opacity:0;transform:translateX(-26px)}}
+
+  /* ===== 3) BOTTOM CTA — 30% (1344 → 1920), chua noi dung cao hon chat TikTok 180px ===== */
+  #cta{position:absolute;left:0;right:0;top:1344px;height:576px;padding:0 34px var(--safe-bottom);
+    display:flex;align-items:flex-end;z-index:30}
+  #ctaCard{width:100%;height:392px;display:flex;gap:22px;padding:20px;border-radius:30px;
+    background:linear-gradient(135deg,rgba(6,22,13,.95),rgba(17,58,36,.95));
+    border:4px solid var(--gold);box-shadow:0 18px 60px rgba(0,0,0,.6);transition:transform .3s, box-shadow .3s}
+  #ctaCard.hot{animation:hot 1.1s ease-in-out 6;border-color:#fde68a}
+  @keyframes hot{0%,100%{transform:scale(1);box-shadow:0 18px 60px rgba(0,0,0,.6)}
+    50%{transform:scale(1.035);box-shadow:0 0 0 10px rgba(251,191,36,.35),0 18px 70px rgba(251,191,36,.5)}}
+  .qrbox{flex:none;width:176px;padding:10px;border-radius:16px;background:#fff;text-align:center;
+    display:flex;flex-direction:column;justify-content:center;align-self:flex-end;
+    transition:transform .35s, box-shadow .35s}
+  .qrbox img{width:156px;height:156px;display:block;image-rendering:pixelated}
+  .qrbox .cap{margin-top:3px;font-size:14px;font-weight:900;color:#065f46;letter-spacing:.2px}
+  #ctaCard.hot .qrbox{transform:scale(1.26) translateY(-14px);
+    box-shadow:0 0 0 7px rgba(251,191,36,.55),0 16px 40px rgba(0,0,0,.6)}
+  .ctaright{flex:1;display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+  .ctahead{font-size:38px;font-weight:900;color:#fde68a;line-height:1.08}
+  .ctahead small{display:block;font-size:22px;font-weight:700;color:#a7f3d0;margin-top:4px}
+  .cmds{display:flex;flex-direction:column;gap:7px;margin:8px 0}
+  .cmd{display:flex;align-items:center;gap:10px;padding:8px 16px;border-radius:13px;
+    background:rgba(0,0,0,.45);border:2px solid rgba(251,191,36,.3);font-size:28px;font-weight:800}
+  .cmd b{flex:none;min-width:120px;padding:4px 12px;border-radius:9px;text-align:center;
+    background:linear-gradient(135deg,#fde68a,#fbbf24);color:#06220f;font-size:26px}
+  .ctafoot{font-size:22px;font-weight:700;line-height:1.26;color:#fff7e6;
+    padding:9px 14px;border-radius:13px;background:rgba(251,191,36,.14);border:2px dashed rgba(251,191,36,.5)}
+  .ctafoot b{color:var(--gold)}
+
+  /* Vung an toan (phim S) */
+  #safe{position:absolute;inset:0;z-index:60;pointer-events:none;display:none}
+  #safe.on{display:block}
+  #safe .z{position:absolute;border:3px dashed rgba(239,68,68,.9);background:rgba(239,68,68,.12);
+    color:#fecaca;font-size:22px;font-weight:800;padding:6px}
+  /* Cong tat mo */
+  #gate{position:absolute;inset:0;z-index:90;display:grid;place-items:center;
+    background:radial-gradient(circle at 50% 40%,#123d27,#060f09)}
+  #gate.hide{display:none}
+  #gate .in{text-align:center}
+  #gate .em{font-size:190px;filter:drop-shadow(0 10px 24px rgba(0,0,0,.7))}
+  #gate h1{font-size:72px;font-weight:900;margin:10px 0 6px;
+    background:linear-gradient(180deg,#fff7e6,#fbbf24);-webkit-background-clip:text;background-clip:text;color:transparent}
+  #gate p{font-size:28px;color:#a7f3d0;margin-bottom:34px}
+  #enter{font-size:44px;font-weight:900;padding:24px 70px;border:none;border-radius:999px;cursor:pointer;
+    background:linear-gradient(135deg,#fde68a,#f59e0b);color:#06220f;box-shadow:0 14px 40px rgba(251,191,36,.45)}
+  #enter:active{transform:scale(.97)}
+
+  #hud{position:absolute;left:28px;bottom:calc(var(--safe-bottom) - 44px);z-index:70;display:none;
+    font-size:18px;color:rgba(255,255,255,.55);font-weight:700}
+  #hud.on{display:block}
+  /* ===== Hieu ung moi ===== */
+  #flash{position:absolute;inset:0;z-index:40;pointer-events:none;opacity:0;
+    background:radial-gradient(circle at 50% 45%,rgba(255,247,230,.92),rgba(251,191,36,.32) 45%,transparent 72%)}
+  #flash.go{animation:flashA .9s ease-out}
+  @keyframes flashA{0%{opacity:0}12%{opacity:1}100%{opacity:0}}
+
+  #banner{position:absolute;left:50%;top:516px;width:790px;z-index:45;text-align:center;
+    opacity:0;pointer-events:none;transform:translateX(-50%) scale(.6);
+    padding:14px 24px 18px;border-radius:26px;
+    background:linear-gradient(180deg,rgba(6,20,12,.93),rgba(12,38,24,.93));
+    border:5px solid var(--gold);box-shadow:0 0 0 8px rgba(251,191,36,.18),0 24px 70px rgba(0,0,0,.75);
+    transition:opacity .3s, transform .45s cubic-bezier(.2,1.5,.4,1)}
+  #banner.on{opacity:1;transform:translateX(-50%) scale(1)}
+  #banner .b1{font-size:27px;font-weight:900;color:#fde68a;letter-spacing:5px}
+  #banner .b2{font-size:72px;font-weight:900;line-height:1.02;
+    background:linear-gradient(180deg,#fffbeb,#fbbf24 55%,#f59e0b);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 8px 26px rgba(251,191,36,.7))}
+  #banner .b3{font-size:25px;font-weight:800;color:#a7f3d0;margin-top:2px}
+
+  #stage.shake{animation:shakeA .5s ease-in-out}
+  @keyframes shakeA{10%,90%{transform:translate(-7px,2px)}20%,80%{transform:translate(8px,-3px)}
+    30%,50%,70%{transform:translate(-10px,3px)}40%,60%{transform:translate(10px,-2px)}}
+
+  #frog.bow{animation:bowA 1s ease}
+  @keyframes bowA{25%,65%{transform:translateX(-50%) translateY(38px) scaleY(.93)}}
+  .eyeG{transform-box:fill-box;transform-origin:50% 60%;transition:transform .2s ease}
+  #frog.wow .eyeG{transform:scale(1.2)}
+
+  /* Nhap dinh khi vang tuong tac */
+  #frog.zen{filter:drop-shadow(0 26px 44px rgba(0,0,0,.55)) saturate(.7) brightness(.78)}
+  #frog.zen .eyelid{transform:scaleY(1)}
+  #stage.zen::after{content:"";position:absolute;inset:0;background:rgba(2,10,6,.4);pointer-events:none}
+  #bubble.reply{background:linear-gradient(180deg,#f0fdf4,#bbf7d0);border-color:#15803d}
+  #bubble .what::after{content:"";display:inline-block;width:3px;height:0}
+
+  #ttswarn{position:absolute;left:50%;top:1252px;transform:translateX(-50%);z-index:55;display:none;
+    width:860px;padding:13px 20px;border-radius:16px;font-size:21px;font-weight:700;line-height:1.3;
+    background:rgba(120,20,20,.9);border:3px solid #fca5a5;color:#fff}
+  #ttswarn.on{display:block}
+
+  /* Nut mo khoa am thanh — chi hien khi trinh duyet dang chan tieng */
+  #unlockBtn{position:absolute;right:26px;bottom:calc(var(--safe-bottom) + 14px);z-index:78;display:none;
+    padding:16px 26px;border:3px solid #fff7e6;border-radius:999px;cursor:pointer;
+    font-family:inherit;font-size:28px;font-weight:900;color:#06220f;
+    background:linear-gradient(135deg,#fde68a,#f59e0b);
+    box-shadow:0 10px 30px rgba(0,0,0,.55),0 0 0 0 rgba(251,191,36,.7);
+    animation:ubp 1.6s ease-out infinite}
+  #unlockBtn.on{display:block}
+  #unlockBtn:active{transform:scale(.95)}
+  @keyframes ubp{0%{box-shadow:0 10px 30px rgba(0,0,0,.55),0 0 0 0 rgba(251,191,36,.7)}
+    100%{box-shadow:0 10px 30px rgba(0,0,0,.55),0 0 0 26px rgba(251,191,36,0)}}
+
+  #toast{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:80;
+    padding:18px 34px;border-radius:18px;background:rgba(0,0,0,.82);border:2px solid var(--gold);
+    font-size:30px;font-weight:800;opacity:0;transition:opacity .25s;pointer-events:none}
+  #toast.on{opacity:1}
+
+  /* ============ LOP TAI NGUYEN 1080x1920 (bg video / nhan vat / khung / phu de) ============ */
+  #bgLoop{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover;z-index:0;
+    pointer-events:none;opacity:0;transition:opacity .9s ease}
+  #bgLoop.on{opacity:1}
+  #wrap .bg-layer{z-index:1}
+  #wrap #fx{z-index:12}
+  body.hasbg .bg-layer{opacity:.34}
+
+  /* Lop 2: nhan vat — wrapper lo scale khi react, img lo nhip tho */
+  #npcWrap{position:absolute;inset:0;z-index:10;pointer-events:none;
+    transform:scale(1);transform-origin:50% 62%;
+    transition:transform .45s cubic-bezier(.22,1,.36,1);will-change:transform}
+  #npcWrap.react{transform:scale(1.03)}
+  #npcImg{position:absolute;inset:0;width:1080px;height:1920px;object-fit:contain;
+    pointer-events:none;opacity:0;will-change:transform,filter;
+    transition:opacity .35s ease;
+    filter:drop-shadow(0 0 30px rgba(22,242,179,.30)) drop-shadow(0 26px 44px rgba(0,0,0,.6));
+    animation:npcBreathe 4s ease-in-out infinite}
+  #npcImg.on{opacity:1}
+  @keyframes npcBreathe{
+    0%,100%{transform:translateY(0)     scale(1)}
+    50%    {transform:translateY(-4px)  scale(1.015)}}
+  #npcImg.talk{animation:npcBreathe 4s ease-in-out infinite,
+                         npcTalkGlow .5s ease-in-out infinite alternate}
+  @keyframes npcTalkGlow{
+    from{filter:drop-shadow(0 0 26px rgba(22,242,179,.32)) drop-shadow(0 26px 44px rgba(0,0,0,.6))}
+    to  {filter:drop-shadow(0 0 58px rgba(22,242,179,.85))
+                drop-shadow(0 0 120px rgba(22,242,179,.34))
+                drop-shadow(0 26px 44px rgba(0,0,0,.6))}}
+  #npcImg.gift{animation:npcBreathe 4s ease-in-out infinite,
+                         npcGiftGlow .42s ease-in-out infinite alternate}
+  @keyframes npcGiftGlow{
+    from{filter:drop-shadow(0 0 40px rgba(255,215,0,.55)) drop-shadow(0 26px 44px rgba(0,0,0,.6))}
+    to  {filter:drop-shadow(0 0 96px rgba(255,215,0,1))
+                drop-shadow(0 0 180px rgba(255,215,0,.45))
+                drop-shadow(0 26px 44px rgba(0,0,0,.6))}}
+
+  /* Hao quang xanh ngoc quanh quyen sach */
+  #bookGlow{position:absolute;left:252px;top:1074px;width:576px;height:392px;z-index:11;
+    pointer-events:none;mix-blend-mode:screen;border-radius:50%;opacity:0;
+    background:radial-gradient(ellipse at center,
+      rgba(22,242,179,.42), rgba(22,242,179,.13) 46%, rgba(22,242,179,0) 72%);
+    animation:bookPulse 3.4s ease-in-out infinite;transition:opacity .5s ease}
+  body.hasnpc #bookGlow{opacity:1}
+  @keyframes bookPulse{
+    0%,100%{filter:brightness(.72);transform:scale(.97)}
+    50%    {filter:brightness(1.25);transform:scale(1.04)}}
+  #npcWrap.react ~ #bookGlow{animation-duration:1.5s}
+
+  /* Lop 3: linh khi tren nen den, loc bang screen */
+  #fxAura{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover;z-index:13;
+    mix-blend-mode:screen;pointer-events:none;opacity:0;transition:opacity .8s ease}
+  #fxAura.on{opacity:1}
+
+  #uiFrame{position:absolute;inset:0;width:1080px;height:1920px;z-index:14;
+    pointer-events:none;opacity:0;transition:opacity .5s ease}
+  #uiFrame.on{opacity:1}
+
+  #subs{position:absolute;left:70px;right:70px;top:1168px;z-index:28;pointer-events:none;
+    padding:18px 30px 22px;border-radius:22px;text-align:center;
+    background:linear-gradient(180deg,rgba(5,16,24,.93),rgba(4,12,19,.97));
+    border:2px solid rgba(255,215,0,.75);
+    box-shadow:0 0 0 2px rgba(22,242,179,.26) inset,0 0 34px rgba(22,242,179,.30),
+               0 18px 40px rgba(0,0,0,.55);
+    opacity:0;transform:translateY(14px) scale(.97);
+    transition:opacity .25s ease,transform .25s ease}
+  #subs.on{opacity:1;transform:translateY(0) scale(1)}
+  #subs .sWho{font-size:20px;font-weight:800;letter-spacing:.14em;
+    color:var(--gold);margin-bottom:6px;text-transform:uppercase}
+  #subs .sTx{font-size:33px;line-height:1.3;font-weight:700;color:#eaf6ff;
+    text-shadow:0 2px 10px rgba(0,0,0,.75)}
+
+  /* Khi khung/nhan vat moi da tai xong thi don cho. Thieu file -> giu nguyen giao dien cu. */
+  body.hasframe #top  {top:92px;height:244px}
+  body.hasframe #stage{top:340px;height:1004px}
+  body.hasframe #feed {top:360px}
+  body.hasframe #cta  {display:none}
+  body.hasnpc   #frog {display:none}
+  body.hasframe .logo .tx{display:none}
+  body.hasframe .logo{padding-right:10px}
+</style>
+</head>
+<body>
+<div id="fit"><div id="wrap">
+
+  <!-- 0) NEN VIDEO DONG -->
+  <video id="bgLoop" muted loop playsinline autoplay preload="auto"></video>
+
+  <!-- Nen -->
+  <div class="bg-layer">
+    <div class="beam"></div>
+    <div class="pillar l"></div><div class="pillar r"></div>
+    <div class="lantern a"></div><div class="lantern b"></div>
+    <div class="floor"></div>
+    <div id="rays"></div>
+    <div id="stars"></div><div id="stars2"></div>
+    <div class="mist m1"></div><div class="mist m2"></div>
+  </div>
+  <!-- 1b) NHAN VAT NPC (idle / react) -->
+  <div id="npcWrap"><img id="npcImg" alt="" /></div>
+  <div id="bookGlow"></div>
+
+  <canvas id="fx" width="1080" height="1920"></canvas>
+
+  <!-- 1c) LOP LINH KHI (nen den, mix-blend-mode: screen) -->
+  <video id="fxAura" muted loop playsinline autoplay preload="auto"></video>
+
+  <!-- 1d) KHUNG GIAO DIEN -->
+  <img id="uiFrame" alt="" />
+
+  <!-- 1) TOP BAR -->
+  <header id="top">
+    <div class="brandrow">
+      <div class="logo"><span class="em">🐸</span><span class="tx">CHÙA ẾCH ONLINE</span></div>
+      <div class="frogpill">$FROG</div>
+      <div class="status"><span class="dot" id="dot"></span><span id="statusTx">Đang kết nối…</span></div>
+    </div>
+    <div class="meritbox">
+      <div>
+        <div class="meritlabel">Tổng công đức đạo tràng</div>
+        <div id="merit">0</div>
+      </div>
+      <div class="bar"><i id="barFill"></i></div>
+      <div class="goal" id="goalTx">Mốc kế: 1.000</div>
+    </div>
+    <div class="top3" id="top3"></div>
+  </header>
+
+  <!-- 2) CENTER STAGE -->
+  <section id="stage">
+    <div id="goldveil"></div>
+    <div id="golden">Mưa Lộc sắp tới</div>
+    <div id="bubble"><div class="who" id="bWho">Ếch Tiên Tôn</div><div class="what" id="bWhat">Linh khí tụ rồi, mời đạo hữu nhập môn…</div></div>
+    <div id="combo">COMBO x1</div>
+
+    <svg id="frog" viewBox="0 0 860 780" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="gRobe" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#fde047"/><stop offset="55%" stop-color="#f5bf1b"/><stop offset="100%" stop-color="#d79a09"/>
+        </linearGradient>
+        <linearGradient id="gSkin" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#4ec77a"/><stop offset="60%" stop-color="#2faa5c"/><stop offset="100%" stop-color="#1f8a48"/>
+        </linearGradient>
+        <linearGradient id="gWood" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#8b5a2b"/><stop offset="60%" stop-color="#5c3617"/><stop offset="100%" stop-color="#3d2310"/>
+        </linearGradient>
+        <linearGradient id="gLotus" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#f9a8d4"/><stop offset="100%" stop-color="#db2777"/>
+        </linearGradient>
+        <linearGradient id="gBell" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#fde68a"/><stop offset="100%" stop-color="#d97706"/>
+        </linearGradient>
+        <radialGradient id="gHalo" cx="50%" cy="50%">
+          <stop offset="0%" stop-color="rgba(125,211,252,.30)"/>
+          <stop offset="62%" stop-color="rgba(125,211,252,.16)"/>
+          <stop offset="100%" stop-color="rgba(125,211,252,0)"/>
+        </radialGradient>
+        <linearGradient id="gWax" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#fff7ed"/><stop offset="100%" stop-color="#fcd9a4"/>
+        </linearGradient>
+        <radialGradient id="gAura" cx="50%" cy="50%">
+          <stop offset="55%" stop-color="rgba(251,191,36,0)"/><stop offset="80%" stop-color="rgba(251,191,36,.5)"/><stop offset="100%" stop-color="rgba(251,191,36,0)"/>
+        </radialGradient>
+      </defs>
+
+      <g id="aura"><circle cx="430" cy="400" r="300" fill="url(#gAura)"/></g>
+
+      <!-- vom go + long den -->
+      <g>
+        <path d="M118 196 Q 430 96 742 196 L 742 150 Q 430 48 118 150 Z" fill="url(#gWood)"/>
+        <path d="M150 206 Q 430 118 710 206" stroke="#8b5a2b" stroke-width="13" fill="none" stroke-linecap="round"/>
+        <rect x="96" y="150" width="34" height="548" rx="8" fill="url(#gWood)"/>
+        <rect x="730" y="150" width="34" height="548" rx="8" fill="url(#gWood)"/>
+      </g>
+      <g class="lant" style="--d:0s">
+        <line x1="218" y1="164" x2="218" y2="196" stroke="#fbbf24" stroke-width="4"/>
+        <ellipse cx="218" cy="226" rx="26" ry="32" fill="#e02424"/><ellipse cx="210" cy="216" rx="8" ry="11" fill="#f87171" opacity=".6"/>
+      </g>
+      <g class="lant" style="--d:-1.3s">
+        <line x1="340" y1="138" x2="340" y2="172" stroke="#fbbf24" stroke-width="4"/>
+        <ellipse cx="340" cy="202" rx="26" ry="32" fill="#e02424"/><ellipse cx="332" cy="192" rx="8" ry="11" fill="#f87171" opacity=".6"/>
+      </g>
+      <g class="lant" style="--d:-2.1s">
+        <line x1="520" y1="138" x2="520" y2="172" stroke="#fbbf24" stroke-width="4"/>
+        <ellipse cx="520" cy="202" rx="26" ry="32" fill="#e02424"/><ellipse cx="512" cy="192" rx="8" ry="11" fill="#f87171" opacity=".6"/>
+      </g>
+      <g class="lant" style="--d:-3.4s">
+        <line x1="642" y1="164" x2="642" y2="196" stroke="#fbbf24" stroke-width="4"/>
+        <ellipse cx="642" cy="226" rx="26" ry="32" fill="#e02424"/><ellipse cx="634" cy="216" rx="8" ry="11" fill="#f87171" opacity=".6"/>
+      </g>
+
+      <!-- hao quang mandala -->
+      <circle cx="430" cy="344" r="318" fill="url(#gHalo)"/>
+      <g id="halo">
+        <circle cx="430" cy="344" r="300" fill="none" stroke="#7dd3fc" stroke-width="3" stroke-dasharray="2 11" opacity=".8"/>
+        <circle cx="430" cy="344" r="276" fill="none" stroke="#fbbf24" stroke-width="7"
+                stroke-dasharray="20 24" stroke-linecap="round" opacity=".92"/>
+      </g>
+      <g id="halo2">
+        <circle cx="430" cy="344" r="254" fill="none" stroke="#e0f2fe" stroke-width="2.5" stroke-dasharray="3 16" opacity=".6"/>
+        <circle cx="430" cy="344" r="232" fill="none" stroke="#fde68a" stroke-width="2" stroke-dasharray="46 28" opacity=".5"/>
+      </g>
+      <g id="halo3"><path d="M430 94 l 9 22 l -18 0 Z" fill="#bae6fd" opacity=".72" transform="rotate(0 430 344)"/><path d="M430 94 l 9 22 l -18 0 Z" fill="#bae6fd" opacity=".72" transform="rotate(15 430 344)"/><path d="M430 94 l 9 22 l -18 0 Z" fill="#bae6fd" opacity=".72" transform="rotate(30 430 344)"/><path d="M430 94 l 9 22 l -18 0 Z" fill="#bae6fd" opacity=".72" transform="rotate(45 430 344)"/><path d="M430 94 l 9 22 l -18 0 Z" fill="#bae6fd" opacity=".72" transform="rotate(60 430 344)"/><path d="M430 94 l 9 22 l -18 0 Z" fill="#bae6fd" opacity=".72" transform="rotate(75 430 344)"/><path d="M430 94 l 9 22 l -18 0 Z" fill="#bae6fd" opacity=".72" transform="rotate(90 430 344)"/><path d="M430 94 l 9 22 l -18 0 Z" fill="#bae6fd" opacity=".72" transform="rotate(105 430 344)"/><path d="M430 94 l 9 22 l -18 0 Z" fill="#bae6fd" opacity=".72" transform="rotate(120 430 344)"/><path d="M430 94 l 9 22 l -18 0 Z" fill="#bae6fd" opacity=".72" transform="rotate(135 430 344)"/><path d="M430 94 l 9 22 l -18 0 Z" fill="#bae6fd" opacity=".72" transform="rotate(150 430 344)"/><path d="M430 94 l 9 22 l -18 0 Z" fill="#bae6fd" opacity=".72" transform="rotate(165 430 344)"/><path d="M430 94 l 9 22 l -18 0 Z" fill="#bae6fd" opacity=".72" transform="rotate(180 430 344)"/><path d="M430 94 l 9 22 l -18 0 Z" fill="#bae6fd" opacity=".72" transform="rotate(195 430 344)"/><path d="M430 94 l 9 22 l -18 0 Z" fill="#bae6fd" opacity=".72" transform="rotate(210 430 344)"/><path d="M430 94 l 9 22 l -18 0 Z" fill="#bae6fd" opacity=".72" transform="rotate(225 430 344)"/><path d="M430 94 l 9 22 l -18 0 Z" fill="#bae6fd" opacity=".72" transform="rotate(240 430 344)"/><path d="M430 94 l 9 22 l -18 0 Z" fill="#bae6fd" opacity=".72" transform="rotate(255 430 344)"/><path d="M430 94 l 9 22 l -18 0 Z" fill="#bae6fd" opacity=".72" transform="rotate(270 430 344)"/><path d="M430 94 l 9 22 l -18 0 Z" fill="#bae6fd" opacity=".72" transform="rotate(285 430 344)"/><path d="M430 94 l 9 22 l -18 0 Z" fill="#bae6fd" opacity=".72" transform="rotate(300 430 344)"/><path d="M430 94 l 9 22 l -18 0 Z" fill="#bae6fd" opacity=".72" transform="rotate(315 430 344)"/><path d="M430 94 l 9 22 l -18 0 Z" fill="#bae6fd" opacity=".72" transform="rotate(330 430 344)"/><path d="M430 94 l 9 22 l -18 0 Z" fill="#bae6fd" opacity=".72" transform="rotate(345 430 344)"/></g>
+      <circle cx="430" cy="344" r="198" fill="none" stroke="#bae6fd" stroke-width="1.6" opacity=".3"/>
+
+      <!-- toa sen -->
+      <g>
+        <ellipse cx="430" cy="690" rx="210" ry="46" fill="#9d174d"/>
+        <path d="M250 676 Q 300 606 352 676 Z" fill="url(#gLotus)"/>
+        <path d="M338 676 Q 392 592 446 676 Z" fill="url(#gLotus)"/>
+        <path d="M414 676 Q 468 592 522 676 Z" fill="url(#gLotus)"/>
+        <path d="M508 676 Q 560 606 610 676 Z" fill="url(#gLotus)"/>
+        <ellipse cx="430" cy="676" rx="196" ry="30" fill="#ec4899" opacity=".9"/>
+        <ellipse cx="430" cy="668" rx="150" ry="20" fill="#f9a8d4" opacity=".7"/>
+      </g>
+
+      <!-- ao ca sa -->
+      <path d="M430 404 C 352 404 316 476 300 556 C 288 618 338 652 430 652 C 522 652 572 618 560 556 C 544 476 508 404 430 404 Z" fill="url(#gRobe)"/>
+      <path d="M430 404 C 376 404 346 450 330 504 L 430 540 Z" fill="#fef3c7" opacity=".45"/>
+      <!-- day tràng hat cheo -->
+      <path d="M356 448 L 512 596" stroke="#92400e" stroke-width="13" stroke-linecap="round" opacity=".9"/>
+      <path d="M356 448 L 512 596" stroke="#fde68a" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+      <!-- chuoi hat co -->
+      <path d="M344 436 Q 430 494 516 436" stroke="#7c2d12" stroke-width="7" fill="none"/>
+      <circle cx="372" cy="456" r="12" fill="#b45309"/><circle cx="404" cy="472" r="12" fill="#92400e"/>
+      <circle cx="438" cy="476" r="12" fill="#b45309"/><circle cx="472" cy="468" r="12" fill="#92400e"/>
+      <circle cx="502" cy="450" r="12" fill="#b45309"/>
+      <circle cx="516" cy="520" r="18" fill="#2faa5c"/>
+
+      <!-- dau ech -->
+      <g>
+        <ellipse cx="430" cy="330" rx="152" ry="118" fill="url(#gSkin)"/>
+        <circle cx="366" cy="262" r="56" fill="url(#gSkin)"/>
+        <circle cx="494" cy="262" r="56" fill="url(#gSkin)"/>
+        <ellipse cx="430" cy="372" rx="138" ry="70" fill="#27975' + '2" opacity=".35"/>
+        <circle cx="430" cy="276" r="12" fill="#dc2626"/>
+
+        <!-- mat nham (mac dinh, dung phong cach mini app) -->
+        <g id="eyesClosed">
+          <ellipse cx="366" cy="258" rx="42" ry="31" fill="#ffffff"/>
+          <ellipse cx="494" cy="258" rx="42" ry="31" fill="#ffffff"/>
+          <path d="M330 262 Q 366 286 402 262" stroke="#14532d" stroke-width="8" fill="none" stroke-linecap="round"/>
+          <path d="M458 262 Q 494 286 530 262" stroke="#14532d" stroke-width="8" fill="none" stroke-linecap="round"/>
+        </g>
+        <!-- mat mo (khi noi / khi nhan qua) -->
+        <g id="eyesOpen" opacity="0">
+          <g class="eyeG">
+            <ellipse cx="366" cy="258" rx="42" ry="34" fill="#ffffff"/>
+            <circle cx="374" cy="266" r="17" fill="#0f2417"/>
+            <circle cx="368" cy="259" r="5" fill="#fff" opacity=".9"/>
+            <rect class="eyelid" id="lid1" x="324" y="222" width="84" height="72" rx="36" fill="#2faa5c"/>
+          </g>
+          <g class="eyeG">
+            <ellipse cx="494" cy="258" rx="42" ry="34" fill="#ffffff"/>
+            <circle cx="502" cy="266" r="17" fill="#0f2417"/>
+            <circle cx="496" cy="259" r="5" fill="#fff" opacity=".9"/>
+            <rect class="eyelid" id="lid2" x="452" y="222" width="84" height="72" rx="36" fill="#2faa5c"/>
+          </g>
+        </g>
+
+        <!-- mat trai tim (LOVE) -->
+        <g id="eyesLove" opacity="0">
+          <path d="M366 236 c -14 -18 -44 -8 -44 14 c 0 20 30 36 44 48 c 14 -12 44 -28 44 -48 c 0 -22 -30 -32 -44 -14 Z" fill="#ef4444"/>
+          <path d="M494 236 c -14 -18 -44 -8 -44 14 c 0 20 30 36 44 48 c 14 -12 44 -28 44 -48 c 0 -22 -30 -32 -44 -14 Z" fill="#ef4444"/>
+          <circle cx="352" cy="252" r="7" fill="#fff" opacity=".8"/>
+          <circle cx="480" cy="252" r="7" fill="#fff" opacity=".8"/>
+        </g>
+
+        <!-- mat tron hoang hot (SHOCK) -->
+        <g id="eyesShock" opacity="0">
+          <circle cx="366" cy="256" r="46" fill="#ffffff" stroke="#14532d" stroke-width="4"/>
+          <circle cx="494" cy="256" r="46" fill="#ffffff" stroke="#14532d" stroke-width="4"/>
+          <circle cx="368" cy="260" r="10" fill="#0f2417"/>
+          <circle cx="496" cy="260" r="10" fill="#0f2417"/>
+        </g>
+
+        <!-- ma ung hong -->
+        <g id="blush" opacity="0">
+          <ellipse cx="296" cy="330" rx="36" ry="19" fill="#fb7185" opacity=".65"/>
+          <ellipse cx="564" cy="330" rx="36" ry="19" fill="#fb7185" opacity=".65"/>
+        </g>
+
+        <!-- giot mo hoi -->
+        <g id="sweat" opacity="0">
+          <path d="M566 214 q 14 22 0 32 q -14 -10 0 -32 Z" fill="#7dd3fc" stroke="#0ea5e9" stroke-width="2"/>
+        </g>
+
+        <!-- mieng -->
+        <g id="mouthG">
+          <path id="mouth" d="M356 372 Q 430 400 504 372" stroke="#7c2d12" stroke-width="11" fill="none" stroke-linecap="round"/>
+          <path id="mouthSmug" opacity="0" d="M372 378 Q 442 400 508 362" stroke="#7c2d12" stroke-width="11" fill="none" stroke-linecap="round"/>
+          <ellipse id="mouthOpen" opacity="0" cx="430" cy="384" rx="33" ry="27" fill="#5b1f0c"/>
+        </g>
+      </g>
+
+      <!-- vong khien ho phap -->
+      <g id="shield" opacity="0">
+        <circle cx="430" cy="420" r="320" fill="none" stroke="#fbbf24" stroke-width="9"
+                stroke-dasharray="34 20" stroke-linecap="round"/>
+        <circle cx="430" cy="420" r="300" fill="none" stroke="#fde68a" stroke-width="3" stroke-dasharray="6 18"/>
+        <circle cx="430" cy="420" r="320" fill="rgba(251,191,36,.07)"/>
+      </g>
+
+      <!-- tia set -->
+      <g id="bolt" opacity="0">
+        <path d="M470 20 L 386 250 L 452 250 L 356 470 L 420 268 L 356 268 Z" fill="#fff7e6" stroke="#fbbf24" stroke-width="6"/>
+      </g>
+
+      <!-- chuong vang ben phai -->
+      <g>
+        <path d="M612 520 C 612 480 648 462 672 462 C 696 462 732 480 732 520 L 740 540 L 604 540 Z" fill="url(#gBell)"/>
+        <ellipse cx="672" cy="540" rx="68" ry="11" fill="#b45309"/>
+        <circle cx="672" cy="556" r="12" fill="#dc2626"/>
+        <line x1="672" y1="438" x2="672" y2="462" stroke="#92400e" stroke-width="7"/>
+      </g>
+
+      <!-- mo go ben trai + dui -->
+      <g id="armG">
+        <g transform="translate(252,462) rotate(-13)">
+          <rect x="-11" y="0" width="22" height="104" rx="11" fill="#6b3b14"/>
+          <ellipse cx="0" cy="116" rx="30" ry="25" fill="#8b5a2b"/>
+        </g>
+      </g>
+      <g transform="translate(286,614)">
+       <g id="moG">
+        <circle id="ripple" cx="0" cy="-8" r="96" fill="none" stroke="#fde68a" stroke-width="8"/>
+        <ellipse cx="0" cy="40" rx="92" ry="20" fill="rgba(0,0,0,.45)"/>
+        <ellipse cx="0" cy="22" rx="84" ry="20" fill="#5c3617"/>
+        <ellipse cx="0" cy="-8" rx="92" ry="62" fill="url(#gWood)"/>
+        <ellipse cx="-24" cy="-32" rx="40" ry="20" fill="#a46b2d" opacity=".5"/>
+        <path d="M-62 4 Q 0 44 62 4 Q 0 26 -62 4 Z" fill="#2a1708"/>
+        <circle cx="0" cy="-6" r="19" fill="#dc2626"/>
+        <circle cx="-6" cy="-12" r="6" fill="#f87171" opacity=".8"/>
+       </g>
+      </g>
+
+      <!-- hang nen -->
+      <g id="candles"><g class="cand" style="--d:-1.4s"><ellipse cx="45" cy="762" rx="34" ry="26" fill="#fb923c" opacity=".16"/><rect x="34" y="714" width="22" height="58" rx="6" fill="url(#gWax)"/><ellipse cx="45" cy="714" rx="11" ry="4" fill="#fde68a"/><g class="flame"><ellipse cx="45" cy="701" rx="6.5" ry="13" fill="#fcd34d"/><ellipse cx="45" cy="703" rx="3.2" ry="7" fill="#fff7e6"/></g></g><g class="cand" style="--d:-0.88s"><ellipse cx="123" cy="756" rx="34" ry="26" fill="#fb923c" opacity=".16"/><rect x="112" y="714" width="22" height="52" rx="6" fill="url(#gWax)"/><ellipse cx="123" cy="714" rx="11" ry="4" fill="#fde68a"/><g class="flame"><ellipse cx="123" cy="701" rx="6.5" ry="13" fill="#fcd34d"/><ellipse cx="123" cy="703" rx="3.2" ry="7" fill="#fff7e6"/></g></g><g class="cand" style="--d:-0.38s"><ellipse cx="207" cy="762" rx="34" ry="26" fill="#fb923c" opacity=".16"/><rect x="196" y="720" width="22" height="52" rx="6" fill="url(#gWax)"/><ellipse cx="207" cy="720" rx="11" ry="4" fill="#fde68a"/><g class="flame"><ellipse cx="207" cy="707" rx="6.5" ry="13" fill="#fcd34d"/><ellipse cx="207" cy="709" rx="3.2" ry="7" fill="#fff7e6"/></g></g><g class="cand" style="--d:-0.46s"><ellipse cx="297" cy="756" rx="34" ry="26" fill="#fb923c" opacity=".16"/><rect x="286" y="714" width="22" height="52" rx="6" fill="url(#gWax)"/><ellipse cx="297" cy="714" rx="11" ry="4" fill="#fde68a"/><g class="flame"><ellipse cx="297" cy="701" rx="6.5" ry="13" fill="#fcd34d"/><ellipse cx="297" cy="703" rx="3.2" ry="7" fill="#fff7e6"/></g></g><g class="cand" style="--d:-1.96s"><ellipse cx="383" cy="762" rx="34" ry="26" fill="#fb923c" opacity=".16"/><rect x="372" y="708" width="22" height="64" rx="6" fill="url(#gWax)"/><ellipse cx="383" cy="708" rx="11" ry="4" fill="#fde68a"/><g class="flame"><ellipse cx="383" cy="695" rx="6.5" ry="13" fill="#fcd34d"/><ellipse cx="383" cy="697" rx="3.2" ry="7" fill="#fff7e6"/></g></g><g class="cand" style="--d:-1.83s"><ellipse cx="503" cy="756" rx="34" ry="26" fill="#fb923c" opacity=".16"/><rect x="492" y="702" width="22" height="64" rx="6" fill="url(#gWax)"/><ellipse cx="503" cy="702" rx="11" ry="4" fill="#fde68a"/><g class="flame"><ellipse cx="503" cy="689" rx="6.5" ry="13" fill="#fcd34d"/><ellipse cx="503" cy="691" rx="3.2" ry="7" fill="#fff7e6"/></g></g><g class="cand" style="--d:-2.37s"><ellipse cx="597" cy="762" rx="34" ry="26" fill="#fb923c" opacity=".16"/><rect x="586" y="726" width="22" height="46" rx="6" fill="url(#gWax)"/><ellipse cx="597" cy="726" rx="11" ry="4" fill="#fde68a"/><g class="flame"><ellipse cx="597" cy="713" rx="6.5" ry="13" fill="#fcd34d"/><ellipse cx="597" cy="715" rx="3.2" ry="7" fill="#fff7e6"/></g></g><g class="cand" style="--d:-1.37s"><ellipse cx="687" cy="756" rx="34" ry="26" fill="#fb923c" opacity=".16"/><rect x="676" y="702" width="22" height="64" rx="6" fill="url(#gWax)"/><ellipse cx="687" cy="702" rx="11" ry="4" fill="#fde68a"/><g class="flame"><ellipse cx="687" cy="689" rx="6.5" ry="13" fill="#fcd34d"/><ellipse cx="687" cy="691" rx="3.2" ry="7" fill="#fff7e6"/></g></g><g class="cand" style="--d:-0.49s"><ellipse cx="773" cy="762" rx="34" ry="26" fill="#fb923c" opacity=".16"/><rect x="762" y="714" width="22" height="58" rx="6" fill="url(#gWax)"/><ellipse cx="773" cy="714" rx="11" ry="4" fill="#fde68a"/><g class="flame"><ellipse cx="773" cy="701" rx="6.5" ry="13" fill="#fcd34d"/><ellipse cx="773" cy="703" rx="3.2" ry="7" fill="#fff7e6"/></g></g><g class="cand" style="--d:-0.19s"><ellipse cx="837" cy="756" rx="34" ry="26" fill="#fb923c" opacity=".16"/><rect x="826" y="708" width="22" height="58" rx="6" fill="url(#gWax)"/><ellipse cx="837" cy="708" rx="11" ry="4" fill="#fde68a"/><g class="flame"><ellipse cx="837" cy="695" rx="6.5" ry="13" fill="#fcd34d"/><ellipse cx="837" cy="697" rx="3.2" ry="7" fill="#fff7e6"/></g></g></g>
+
+      <!-- hoa sen duoi chan -->
+      <g opacity=".95">
+        <g class="lotusS" style="--d:0s" transform="translate(120,742)"><path d="M-22 0 Q -11 -20 0 0 Q 11 -20 22 0 Z" fill="#f472b6"/><path d="M-12 0 Q 0 -26 12 0 Z" fill="#fbcfe8"/></g>
+        <g class="lotusS" style="--d:-.7s" transform="translate(262,752)"><path d="M-22 0 Q -11 -20 0 0 Q 11 -20 22 0 Z" fill="#f472b6"/><path d="M-12 0 Q 0 -26 12 0 Z" fill="#fbcfe8"/></g>
+        <g class="lotusS" style="--d:-1.4s" transform="translate(598,752)"><path d="M-22 0 Q -11 -20 0 0 Q 11 -20 22 0 Z" fill="#f472b6"/><path d="M-12 0 Q 0 -26 12 0 Z" fill="#fbcfe8"/></g>
+        <g class="lotusS" style="--d:-2.1s" transform="translate(740,742)"><path d="M-22 0 Q -11 -20 0 0 Q 11 -20 22 0 Z" fill="#f472b6"/><path d="M-12 0 Q 0 -26 12 0 Z" fill="#fbcfe8"/></g>
+      </g>
+    </svg>
+
+    <div id="feed"></div>
+  </section>
+
+  <!-- 3) BOTTOM CTA -->
+  <footer id="cta">
+    <div id="ctaCard">
+      <div class="qrbox">
+        <img id="qrImg" src="/qr-telegram.png" alt="QR mở Chùa Ếch trên Telegram" />
+        <div class="cap">QUÉT ĐỂ CHƠI NGAY</div>
+      </div>
+      <div class="ctaright">
+        <div class="ctahead">CHƠI GAME CHÙA ẾCH TRÊN TELEGRAM
+          <small>@ChuaEchFrogBot — miễn phí, mở là chơi</small>
+        </div>
+        <div class="cmds">
+          <div class="cmd"><b>Chat 1</b> Gõ mõ · +5 công đức</div>
+          <div class="cmd"><b>Chat 2</b> Xin quẻ · +10 công đức</div>
+          <div class="cmd"><b>Tặng quà</b> Gõ liên hoàn · +50 mỗi món</div>
+        </div>
+        <div class="ctafoot">Mở <b>@ChuaEchFrogBot</b> trên Telegram → chọn <b>"Thêm vào màn hình chính"</b> để tải game về máy.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Vung an toan -->
+  <!-- 4) PHU DE DONG -->
+  <div id="subs"><div class="sWho">Ếch Tiên Tôn</div><div class="sTx"></div></div>
+
+  <div id="safe">
+    <div class="z" style="left:0;right:0;bottom:0;height:180px">Vùng chat TikTok (180px)</div>
+    <div class="z" style="right:0;top:980px;width:150px;height:760px">Nút TikTok</div>
+  </div>
+
+  <div id="flash"></div>
+  <div id="banner"><div class="b1" id="bn1"></div><div class="b2" id="bn2"></div><div class="b3" id="bn3"></div></div>
+  <div id="ttswarn">⚠ Máy chưa cài giọng đọc tiếng Việt nên Tiên Tôn tạm chưa nói.<br>
+    Cài: Settings → Time &amp; Language → Speech → Add voices → <b>Vietnamese</b>, rồi mở lại nguồn.</div>
+
+  <button id="unlockBtn" type="button">🔊 GÕ MÕ</button>
+  <div id="hud">T: mô phỏng · M: tắt tiếng · B: nhịp mõ · [ ]: nhạc nền · S: vùng an toàn · 1: chào khách · 2: gõ mõ · 3: quà lớn · 4-8: thử</div>
+  <div id="toast"></div>
+
+  <!-- Cong vao -->
+  <div id="gate"><div class="in">
+    <div class="em">🐸</div>
+    <h1>CHÙA ẾCH ONLINE</h1>
+    <p>Chạm để mở âm thanh và bước vào chùa</p>
+    <button id="enter">BƯỚC VÀO CHÙA</button>
+  </div></div>
+
+</div></div>
+
+<script>
+(function(){
+'use strict';
+/* ====================== 0. Tien ich ====================== */
+var $ = function(id){ return document.getElementById(id); };
+var QS = new URLSearchParams(location.search);
+var AUTOSTART = QS.get('autostart') === '1' || QS.get('autostart') === 'true';
+var fmt = function(n){ return Math.round(n).toLocaleString('vi-VN'); };
+
+/* ====================== 1. Co gian khung 1080x1920 ====================== */
+var wrap = $('wrap');
+function fitScreen(){
+  var s = Math.min(window.innerWidth/1080, window.innerHeight/1920);
+  wrap.style.transform = 'translate(-50%,-50%) scale(' + s + ')';
+}
+window.addEventListener('resize', fitScreen); fitScreen();
+
+/* ====================== 2. Audio Engine (Web Audio API) ====================== */
+var Audio2 = (function(){
+  var ctx=null, master=null, muted=false, noiseBuf=null, ready=false;
+
+  function ensure(){
+    if(ctx) return ctx;
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC) return null;
+    ctx = new AC();
+    master = ctx.createGain(); master.gain.value = 0.85; master.connect(ctx.destination);
+    var len = Math.floor(ctx.sampleRate*0.3);
+    noiseBuf = ctx.createBuffer(1, len, ctx.sampleRate);
+    var d = noiseBuf.getChannelData(0);
+    for(var i=0;i<len;i++) d[i] = (Math.random()*2-1) * (1 - i/len);
+    return ctx;
+  }
+  function unlock(){
+    ensure();
+    if(!ctx) return false;
+    if(ctx.state !== 'running'){ ctx.resume().catch(function(){}); }
+    ready = (ctx.state === 'running');
+    if(ready){ ensureHall(); startAmbient(); }
+    return ready;
+  }
+  function isReady(){ return !!ctx && ctx.state === 'running' && !muted; }
+
+  /* Tieng mo go tram am: than go (osc truot cao do) + tieng go dau (noise) */
+  function mo(vol, pitch){
+    if(!isReady()) return;
+    vol = vol || 1; pitch = pitch || 1;
+    var t = ctx.currentTime;
+    var o = ctx.createOscillator(); o.type = 'triangle';
+    o.frequency.setValueAtTime(540*pitch, t);
+    o.frequency.exponentialRampToValueAtTime(132*pitch, t+0.075);
+    var g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.85*vol, t+0.004);
+    g.gain.exponentialRampToValueAtTime(0.0001, t+0.27);
+    var lp = ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=2400;
+    o.connect(g); g.connect(lp); lp.connect(master);
+    o.start(t); o.stop(t+0.3);
+
+    var src = ctx.createBufferSource(); src.buffer = noiseBuf;
+    var bp = ctx.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=1750*pitch; bp.Q.value=1.1;
+    var ng = ctx.createGain();
+    ng.gain.setValueAtTime(0.42*vol, t);
+    ng.gain.exponentialRampToValueAtTime(0.0001, t+0.055);
+    src.connect(bp); bp.connect(ng); ng.connect(master);
+    src.start(t); src.stop(t+0.07);
+  }
+
+  /* Chuong chua: cong huong nhieu hoa am, ngan dai */
+  function bell(vol){
+    if(!isReady()) return;
+    vol = vol || 1;
+    var t = ctx.currentTime, base = 392;
+    var parts = [[1,1],[2.01,.55],[2.98,.4],[4.12,.26],[5.43,.18],[6.8,.1]];
+    for(var i=0;i<parts.length;i++){
+      (function(p){
+        var o = ctx.createOscillator(); o.type='sine';
+        o.frequency.value = base*p[0]*(1 + (Math.random()-0.5)*0.004);
+        var g = ctx.createGain();
+        var dur = 3.2/(1+p[0]*0.25);
+        g.gain.setValueAtTime(0.0001,t);
+        g.gain.exponentialRampToValueAtTime(0.3*p[1]*vol, t+0.015);
+        g.gain.exponentialRampToValueAtTime(0.0001, t+dur);
+        o.connect(g); g.connect(master); o.start(t); o.stop(t+dur+0.05);
+      })(parts[i]);
+    }
+  }
+
+  /* Tieng chuong nho khi rut que */
+  function chime(){
+    if(!isReady()) return;
+    var t = ctx.currentTime, notes = [784, 988, 1175];
+    for(var i=0;i<notes.length;i++){
+      (function(f,k){
+        var o = ctx.createOscillator(); o.type='sine'; o.frequency.value=f;
+        var g = ctx.createGain();
+        g.gain.setValueAtTime(0.0001, t+k*0.09);
+        g.gain.exponentialRampToValueAtTime(0.25, t+k*0.09+0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t+k*0.09+0.9);
+        o.connect(g); g.connect(master); o.start(t+k*0.09); o.stop(t+k*0.09+1);
+      })(notes[i], i);
+    }
+  }
+
+  /* ===== Khong gian chanh dien =====
+     Vang phong lon + bat hat ngan chong lop + dai hong chung + chuong gio.
+     Khong he co song ngan lien tuc, moi am deu tat dan. */
+  var amb = null, hall = null;
+  var PENTA = [261.63, 293.66, 329.63, 392.00, 440.00];   // ngu cung Do Re Mi Sol La
+
+  /* Dap ung xung cua mot gian chanh dien */
+  function makeIR(dur, decay){
+    var len = Math.max(1, Math.floor(ctx.sampleRate * dur));
+    var buf = ctx.createBuffer(2, len, ctx.sampleRate);
+    for(var ch=0; ch<2; ch++){
+      var d = buf.getChannelData(ch), lp = 0;
+      for(var i=0;i<len;i++){
+        var t = i/len;
+        var v = (Math.random()*2-1) * Math.pow(1-t, decay);
+        lp = (lp + 0.42*v) / 1.42;          // lam am tieng duoi vang
+        d[i] = lp * 1.6;
+      }
+    }
+    return buf;
+  }
+
+  /* Dat ca gian phong vao duong tieng: moi am (mo, chuong, bat) deu co vang */
+  function ensureHall(){
+    if(!ctx || hall) return;
+    try{
+      var conv = ctx.createConvolver(); conv.buffer = makeIR(3.4, 2.4);
+      var wet = ctx.createGain(); wet.gain.value = 0.42;
+      var dry = ctx.createGain(); dry.gain.value = 0.78;
+      // Chan dinh: khong bao gio de vuot nguong gay re tieng
+      var lim = ctx.createDynamicsCompressor();
+      lim.threshold.value = -6; lim.knee.value = 6; lim.ratio.value = 12;
+      lim.attack.value = 0.003; lim.release.value = 0.25;
+      try{ master.disconnect(); }catch(e){}
+      master.connect(dry); dry.connect(lim);
+      master.connect(conv); conv.connect(wet); wet.connect(lim);
+      lim.connect(ctx.destination);
+      hall = { conv: conv, wet: wet, dry: dry, lim: lim };
+    }catch(e){ try{ master.connect(ctx.destination); }catch(_){} }
+  }
+
+  /* Bat hat: cac hoa am lech chuan + hai giong lech nhe tao do rung lung linh */
+  function bowl(f, vol, dur){
+    if(!isReady() || !amb) return;
+    vol = vol === undefined ? 1 : vol;
+    dur = dur || 9;
+    try{
+      var t = ctx.currentTime;
+      var parts = [[1, 1, 1], [2.74, 0.40, 0.72], [5.38, 0.17, 0.5], [8.91, 0.06, 0.34]];
+      for(var i=0;i<parts.length;i++){
+        for(var k=0;k<2;k++){
+          var o = ctx.createOscillator(); o.type = 'sine';
+          o.frequency.value = f * parts[i][0] * (k ? 1.0014 : 1);
+          var g = ctx.createGain();
+          var d = dur * parts[i][2];
+          g.gain.setValueAtTime(0.0001, t);
+          g.gain.exponentialRampToValueAtTime(0.20 * parts[i][1] * vol, t + 0.03);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+          o.connect(g); g.connect(amb.bus);
+          o.start(t); o.stop(t + d + 0.1);
+        }
+      }
+    }catch(e){}
+  }
+  function softNote(f){ bowl(f, 0.7, 9); }
+
+  /* Dai hong chung: tram, ngan rat lau */
+  function greatBell(){
+    if(!isReady() || !amb) return;
+    try{
+      var t = ctx.currentTime, base = 104;
+      var parts = [[1, 1], [2.02, 0.5], [2.95, 0.3], [4.08, 0.18], [5.6, 0.1]];
+      for(var i=0;i<parts.length;i++){
+        var o = ctx.createOscillator(); o.type = 'sine';
+        o.frequency.value = base * parts[i][0] * (1 + (Math.random()-0.5)*0.003);
+        var g = ctx.createGain();
+        var dur = 11 / (1 + parts[i][0] * 0.22);
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(0.17 * parts[i][1], t + 0.04);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        o.connect(g); g.connect(amb.bus); o.start(t); o.stop(t + dur + 0.1);
+      }
+    }catch(e){}
+  }
+
+  /* Chuong gio: chum not nho leng keng */
+  function windChime(){
+    if(!isReady() || !amb) return;
+    var k = 3 + Math.floor(Math.random()*3);
+    for(var i=0;i<k;i++){
+      (function(d){
+        setTimeout(function(){
+          bowl(PENTA[Math.floor(Math.random()*PENTA.length)] * 4, 0.10, 2.6);
+        }, d);
+      })(i * (110 + Math.random()*160));
+    }
+  }
+
+  function startAmbient(){
+    if(!ctx || amb || QS.get('music') === '0') return;
+    try{
+      ensureHall();
+      var bus = ctx.createGain(); bus.gain.value = 0.0001; bus.connect(master);
+
+      /* Hoi phong: rat khe, chi de khong gian khoi "chet", khong phai tieng mua */
+      var n = Math.floor(ctx.sampleRate * 5);
+      var airBuf = ctx.createBuffer(1, n, ctx.sampleRate);
+      var ad = airBuf.getChannelData(0), last = 0;
+      for(var i=0;i<n;i++){
+        var w = Math.random()*2-1;
+        last = (last + 0.25*w) / 1.25;
+        ad[i] = last * 1.1;
+      }
+      var air = ctx.createBufferSource(); air.buffer = airBuf; air.loop = true;
+      var alp = ctx.createBiquadFilter(); alp.type = 'lowpass';  alp.frequency.value = 2200;
+      var ahp = ctx.createBiquadFilter(); ahp.type = 'highpass'; ahp.frequency.value = 500;
+      var ag  = ctx.createGain(); ag.gain.value = 0.05;
+      var albo = ctx.createOscillator(); albo.frequency.value = 0.035;
+      var alg  = ctx.createGain(); alg.gain.value = 0.018;
+      albo.connect(alg); alg.connect(ag.gain); albo.start();
+      air.connect(alp); alp.connect(ahp); ahp.connect(ag); ag.connect(bus); air.start();
+
+      amb = { bus: bus, vol: 0.5 };
+      bus.gain.setTargetAtTime(amb.vol, ctx.currentTime, 3);
+
+      /* Bat hat ngan chong lop: moi 4-8 giay mot tieng, tieng truoc chua tat
+         thi tieng sau da vao -> nghe lien mach ma khong he don dieu. */
+      (function bowlLoop(){
+        setTimeout(function(){
+          var f = PENTA[Math.floor(Math.random()*PENTA.length)];
+          if(Math.random() < 0.3) f *= 0.5;
+          bowl(f, 0.75 + Math.random()*0.4, 13 + Math.random()*6);
+          bowlLoop();
+        }, 2500 + Math.random()*3000);
+      })();
+
+      /* Dai hong chung */
+      (function bellLoop(){
+        setTimeout(function(){ greatBell(); bellLoop(); }, 75000 + Math.random()*55000);
+      })();
+
+      /* Chuong gio */
+      (function chimeLoop(){
+        setTimeout(function(){ windChime(); chimeLoop(); }, 38000 + Math.random()*42000);
+      })();
+    }catch(e){}
+  }
+
+  function duck(on){
+    if(amb && ctx){
+      try{ amb.bus.gain.setTargetAtTime(on ? amb.vol * 0.3 : amb.vol, ctx.currentTime, 0.3); }catch(e){}
+    }
+  }
+  function setMusicVol(v){
+    if(!amb || !ctx) return;
+    amb.vol = Math.max(0, Math.min(1.2, v));
+    try{ amb.bus.gain.setTargetAtTime(amb.vol, ctx.currentTime, 0.3); }catch(e){}
+  }
+  function musicVol(){ return amb ? amb.vol : 0; }
+
+  /* Giong doc tieng Viet — do lai MOI LAN cho den khi tim thay giong vi-VN.
+     Khong bao gio doc tieng Viet bang giong tieng Anh: tha im con hon. */
+  var viVoice = null, warnedNoVoice = false;
+  var RE_VI_NAME = /hoaimy|hoai my|namminh|nam minh|vietnam|viet nam|vietnamese|tieng viet|ti\u1ebfng vi\u1ec7t/i;
+
+  function pickVoice(){
+    if(!('speechSynthesis' in window)) return null;
+    var vs = [];
+    try{ vs = window.speechSynthesis.getVoices() || []; }catch(e){ return null; }
+    var i, l;
+    for(i=0;i<vs.length;i++){
+      l = (vs[i].lang || '').toLowerCase().replace('_','-');
+      if(l === 'vi' || l === 'vi-vn' || l.indexOf('vi-') === 0) return vs[i];
+    }
+    for(i=0;i<vs.length;i++){
+      if(RE_VI_NAME.test(vs[i].name || '')) return vs[i];
+    }
+    return null;
+  }
+  if('speechSynthesis' in window){
+    try{ window.speechSynthesis.onvoiceschanged = function(){ viVoice = pickVoice(); }; }catch(e){}
+    try{ viVoice = pickVoice(); }catch(e){}
+  }
+  function hasVoice(){ if(!viVoice) viVoice = pickVoice(); return !!viVoice; }
+
+  /* Lop 1: speechSynthesis vi-VN. Lop 2 du phong: proxy /tts tren server,
+     vi CEF cua TikTok Live Studio thuong khong co giong vi-VN cua Windows. */
+  var ttsAudio = null, talkTimer = null;
+  function setTalking(on){
+    var f = document.getElementById('frog');
+    if(f){ if(on) f.classList.add('talk'); else f.classList.remove('talk'); }
+    if(window.npcState) window.npcState(on ? 'talk' : 'idle');
+    if(!on && window.hideSubs) window.hideSubs();
+    duck(on);
+  }
+  function stopSpeak(){
+    try{ if('speechSynthesis' in window) window.speechSynthesis.cancel(); }catch(e){}
+    if(ttsAudio){ try{ ttsAudio.pause(); }catch(e){} ttsAudio = null; }
+    clearTimeout(talkTimer);
+    setTalking(false);
+  }
+  function speak(text){
+    if(muted || !text) return;
+    stopSpeak();
+    var t = String(text).slice(0, 190);
+    if(window.showSubs) window.showSubs(t);
+    if(hasVoice()) speakNative(t); else speakProxy(t);
+  }
+  function speakNative(t){
+    try{
+      var u = new SpeechSynthesisUtterance(t);
+      u.voice = viVoice; u.lang = viVoice.lang || 'vi-VN';
+      u.rate = 0.97; u.pitch = 0.88; u.volume = 1;   /* tram on, diem dam nhu dang luan dao */
+      u.onend = function(){ setTalking(false); };
+      u.onerror = function(){ setTalking(false); speakProxy(t); };
+      window.speechSynthesis.speak(u);
+      setTalking(true);
+      clearTimeout(talkTimer);
+      talkTimer = setTimeout(function(){ setTalking(false); }, 1500 + t.length * 90);
+    }catch(e){ speakProxy(t); }
+  }
+  function speakProxy(t){
+    if(!warnedNoVoice){
+      warnedNoVoice = true;
+      try{ console.warn('[Chua Ech] Khong co giong vi-VN -> dung proxy /tts.'); }catch(e){}
+      if(QS.get('hud') === '1'){
+        var w = document.getElementById('ttswarn');
+        if(w){ w.classList.add('on'); setTimeout(function(){ w.classList.remove('on'); }, 25000); }
+      }
+    }
+    try{
+      var a = new Audio('/tts?text=' + encodeURIComponent(t));
+      a.volume = muted ? 0 : 1;
+      ttsAudio = a;
+      a.onplay = function(){ setTalking(true); };
+      a.onended = function(){ setTalking(false); ttsAudio = null; };
+      a.onerror = function(){ setTalking(false); ttsAudio = null; };
+      var pr = a.play();
+      if(pr && pr.catch) pr.catch(function(){ setTalking(false); });
+      clearTimeout(talkTimer);
+      talkTimer = setTimeout(function(){ setTalking(false); }, 2000 + t.length * 95);
+    }catch(e){ setTalking(false); }
+  }
+  function setMuted(m){
+    muted = m;
+    if(master) master.gain.value = m ? 0 : 0.85;
+    if(ttsAudio) ttsAudio.volume = m ? 0 : 1;
+    if(m) stopSpeak();
+  }
+  /* Sam set: tieng no tram + duoi am i keo dai */
+  function thunder(){
+    if(!isReady()) return;
+    try{
+      var t = ctx.currentTime;
+      var src = ctx.createBufferSource(); src.buffer = noiseBuf; src.loop = true;
+      var lp = ctx.createBiquadFilter(); lp.type='lowpass';
+      lp.frequency.setValueAtTime(2600, t);
+      lp.frequency.exponentialRampToValueAtTime(160, t + 2.2);
+      var g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.85, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.25, t + 0.5);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 2.6);
+      src.connect(lp); lp.connect(g); g.connect(master);
+      src.start(t); src.stop(t + 2.7);
+      // tieng ran nut dau tien
+      var c = ctx.createBufferSource(); c.buffer = noiseBuf;
+      var hp = ctx.createBiquadFilter(); hp.type='highpass'; hp.frequency.value = 2400;
+      var cg = ctx.createGain();
+      cg.gain.setValueAtTime(0.6, t); cg.gain.exponentialRampToValueAtTime(0.0001, t + 0.18);
+      c.connect(hp); hp.connect(cg); cg.connect(master);
+      c.start(t); c.stop(t + 0.2);
+    }catch(e){}
+  }
+
+  /* Ken khai hoi khi co dai thi chu */
+  function fanfare(){
+    if(!isReady()) return;
+    try{
+      var t = ctx.currentTime;
+      var seq = [[523.25,0],[659.25,0.13],[783.99,0.26],[1046.5,0.40]];
+      for(var i=0;i<seq.length;i++){
+        (function(f, d, last){
+          var o = ctx.createOscillator(); o.type = 'triangle'; o.frequency.value = f;
+          var o2 = ctx.createOscillator(); o2.type = 'sine'; o2.frequency.value = f*2;
+          var g = ctx.createGain();
+          var dur = last ? 1.5 : 0.3;
+          g.gain.setValueAtTime(0.0001, t+d);
+          g.gain.exponentialRampToValueAtTime(0.34, t+d+0.02);
+          g.gain.exponentialRampToValueAtTime(0.0001, t+d+dur);
+          var g2 = ctx.createGain(); g2.gain.value = 0.3;
+          o.connect(g); o2.connect(g2); g2.connect(g); g.connect(master);
+          o.start(t+d); o.stop(t+d+dur+0.05);
+          o2.start(t+d); o2.stop(t+d+dur+0.05);
+        })(seq[i][0], seq[i][1], i === seq.length-1);
+      }
+    }catch(e){}
+  }
+
+  function audioState(){
+    return { ctx: ctx ? ctx.state : 'none', music: !!amb, muted: muted,
+             voice: viVoice ? (viVoice.name + ' / ' + viVoice.lang) : null };
+  }
+  return { unlock:unlock, mo:mo, bell:bell, chime:chime, greatBell:greatBell, thunder:thunder, fanfare:fanfare, speak:speak, stopSpeak:stopSpeak,
+           setMuted:setMuted, isMuted:function(){return muted;}, isReady:isReady,
+           setMusicVol:setMusicVol, musicVol:musicVol, audioState:audioState };
+})();
+
+/* Mo khoa am thanh: tuong tac dau tien HOAC ?autostart=1 */
+function tryUnlock(){ return Audio2.unlock(); }
+['pointerdown','keydown','touchstart','click'].forEach(function(ev){
+  window.addEventListener(ev, tryUnlock, { passive:true });
+});
+if(QS.get('hud') === '1'){ $('hud').classList.add('on'); }
+if(QS.get('demo') === '1'){
+  fetch('/api/sim', { method:'POST', headers:{'Content-Type':'application/json'}, body:'{"on":true}' }).catch(function(){});
+}
+if(AUTOSTART){
+  $('gate').classList.add('hide');
+  tryUnlock();
+  var tries = 0;
+  var tmr = setInterval(function(){ if(tryUnlock() || ++tries > 40) clearInterval(tmr); }, 500);
+}
+$('enter').addEventListener('click', function(){
+  tryUnlock();
+  $('gate').classList.add('hide');
+  setTimeout(function(){ Audio2.mo(0.9,1); say('Ếch Tiên Tôn','Linh khí đã tụ. Mời đạo hữu gõ mõ tích công đức tu luyện!',null,3200); }, 120);
+});
+
+/* ============ LOP TAI NGUYEN: nen video / nhan vat / khung / phu de ============ */
+(function(){
+  var ASSET = '/assets/canva/';
+  var npc   = $('npcImg'), frame = $('uiFrame'), vid = $('bgLoop'), subs = $('subs');
+  var sTx   = subs ? subs.querySelector('.sTx') : null;
+  var sWho  = subs ? subs.querySelector('.sWho') : null;
+
+  /* --- nen video 1080x1920 --- */
+  if(vid){
+    vid.addEventListener('loadeddata', function(){
+      vid.classList.add('on'); document.body.classList.add('hasbg');
+      var pr = vid.play(); if(pr && pr.catch) pr.catch(function(){});
+    });
+    vid.addEventListener('error', function(){
+      try{ console.warn('[Chua Ech] Thieu assets/canva/bg_loop.mp4 — giu nen CSS cu.'); }catch(e){}
+    });
+    vid.src = ASSET + 'bg_loop.mp4';
+  }
+
+  /* --- khung giao dien --- */
+  /* --- lop linh khi --- */
+  var aura = $('fxAura');
+  if(aura){
+    aura.addEventListener('loadeddata', function(){
+      aura.classList.add('on');
+      var pr = aura.play(); if(pr && pr.catch) pr.catch(function(){});
+    });
+    aura.addEventListener('error', function(){
+      try{ console.warn('[Chua Ech] Thieu assets/canva/fx_aura.mp4 — bo qua lop linh khi.'); }catch(e){}
+    });
+    aura.src = ASSET + 'fx_aura.mp4';
+  }
+
+  if(frame){
+    var fi = new Image();
+    fi.onload  = function(){ frame.src = fi.src; frame.classList.add('on');
+                             document.body.classList.add('hasframe'); };
+    fi.onerror = function(){ try{ console.warn('[Chua Ech] Thieu assets/ui-frame.png.'); }catch(e){} };
+    fi.src = '/assets/ui-frame.png';
+  }
+
+  /* --- nhan vat: idle / talk / gift --- */
+  var FILES = { idle:'char_idle.png', talk:'char_react.png', gift:'char_react.png' };
+  var ready = {}, npcOk = false, giftUntil = 0, giftTimer = null;
+  Object.keys(FILES).forEach(function(k){
+    var im = new Image();
+    im.onload = function(){
+      ready[k] = im.src;
+      if(k === 'idle' && npc){
+        npc.src = im.src; npc.classList.add('on');
+        npcOk = true; document.body.classList.add('hasnpc');
+      }
+    };
+    im.onerror = function(){
+      try{ console.warn('[Chua Ech] Thieu assets/canva/' + FILES[k] + ' — dung mascot SVG san co.'); }catch(e){}
+    };
+    im.src = ASSET + FILES[k];
+  });
+
+  window.npcState = function(st){
+    if(!npcOk || !npc) return;
+    if(Date.now() < giftUntil && st !== 'gift') return;
+    var src = ready[st] || ready.idle;
+    if(src && npc.getAttribute('src') !== src) npc.src = src;
+    npc.classList.remove('talk','gift');
+    if(st === 'talk' || st === 'gift') npc.classList.add(st);
+    var wrap = $('npcWrap');
+    if(wrap){ if(st === 'idle') wrap.classList.remove('react'); else wrap.classList.add('react'); }
+  };
+  window.npcGift = function(ms){
+    if(!npcOk) return;
+    ms = ms || 4000;
+    giftUntil = Date.now() + ms;
+    var src = ready.gift || ready.idle;
+    if(src && npc.getAttribute('src') !== src) npc.src = src;
+    npc.classList.remove('talk'); npc.classList.add('gift');
+    var wrap = $('npcWrap'); if(wrap) wrap.classList.add('react');
+    clearTimeout(giftTimer);
+    giftTimer = setTimeout(function(){ giftUntil = 0; window.npcState('idle'); }, ms);
+  };
+
+  /* --- phu de dong --- */
+  var subTimer = null, subShownAt = 0, subMinMs = 0;
+  window.showSubs = function(text, who){
+    if(!subs || !sTx) return;
+    clearTimeout(subTimer);
+    if(!text){ subs.classList.remove('on'); return; }
+    sTx.textContent = String(text);
+    if(sWho && who) sWho.textContent = who;
+    subs.classList.add('on');
+    subShownAt = Date.now();
+    /* du lau de doc het cau ngay ca khi giong doc that bai */
+    subMinMs = Math.min(9000, 2200 + String(text).length * 55);
+    subTimer = setTimeout(function(){ subs.classList.remove('on'); },
+                          2600 + String(text).length * 95);
+  };
+  window.hideSubs = function(){
+    if(!subs) return;
+    clearTimeout(subTimer);
+    var left = Math.max(900, subMinMs - (Date.now() - subShownAt));
+    subTimer = setTimeout(function(){ subs.classList.remove('on'); }, left);
+  };
+})();
+
+/* ====================== 3. Hat bay (canvas) ====================== */
+var cv = $('fx'), cx2 = cv.getContext('2d');
+var parts = [];
+function spawn(kind, x, y, n){
+  for(var i=0;i<(n||1);i++){
+    parts.push({
+      k:kind, x:x + (Math.random()-0.5)*80, y:y + (Math.random()-0.5)*40,
+      vx:(Math.random()-0.5)*(kind==='spark'?7:1.6),
+      vy:(kind==='petal'? 0.8+Math.random()*1.1 : (kind==='gold'? 3.5+Math.random()*5 : (kind==='dust'? -(0.5+Math.random()*0.9) : -(2+Math.random()*4)))),
+      r:(kind==='spark'?3+Math.random()*5:14+Math.random()*16),
+      a:1, rot:Math.random()*6.28, vr:(Math.random()-0.5)*0.12, life:0
+    });
+  }
+  if(parts.length > 620) parts.splice(0, parts.length-620);
+}
+function drawHeart(c,x,y,r,a){
+  c.save(); c.globalAlpha=a; c.translate(x,y); c.scale(r/18,r/18);
+  c.fillStyle='#fb7185'; c.beginPath();
+  c.moveTo(0,6); c.bezierCurveTo(-14,-6,-9,-18,0,-11); c.bezierCurveTo(9,-18,14,-6,0,6);
+  c.fill(); c.restore();
+}
+function drawCoin(c,x,y,r,a,rot){
+  c.save(); c.globalAlpha=Math.max(0,a); c.translate(x,y);
+  var w = r*0.42, h = r*0.42*Math.abs(Math.cos(rot))+2;
+  c.fillStyle='#fbbf24'; c.strokeStyle='#b45309'; c.lineWidth=2;
+  c.beginPath(); c.ellipse(0,0,w,h,0,0,6.283); c.fill(); c.stroke();
+  c.restore();
+}
+function drawPetal(c,x,y,r,a,rot){
+  c.save(); c.globalAlpha=a*0.85; c.translate(x,y); c.rotate(rot);
+  c.fillStyle='#fecdd3'; c.beginPath(); c.ellipse(0,0,r*0.55,r*0.28,0,0,6.283); c.fill(); c.restore();
+}
+(function loop(){
+  cx2.clearRect(0,0,1080,1920);
+  for(var i=parts.length-1;i>=0;i--){
+    var p = parts[i];
+    p.life++; p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+    if(p.k === 'petal'){ p.vx += Math.sin(p.life/22)*0.06; p.a -= 0.0028; }
+    else if(p.k === 'spark'){ p.vy += 0.19; p.a -= 0.016; }
+    else if(p.k === 'gold'){ p.vy += 0.07; p.vx += Math.sin(p.life/16)*0.05; p.a -= 0.0032; }
+    else if(p.k === 'dust'){ p.vx = Math.sin(p.life/40)*0.5; p.a -= 0.0042; }
+    else { p.vy *= 0.985; p.a -= 0.008; }
+    if(p.a <= 0 || p.y > 1960 || p.y < -80){ parts.splice(i,1); continue; }
+    if(p.k === 'dust'){ cx2.save(); cx2.globalAlpha=Math.max(0,p.a)*0.85; cx2.fillStyle='#fde68a';
+      cx2.beginPath(); cx2.arc(p.x,p.y,p.r*0.12+1.5,0,6.283); cx2.fill(); cx2.restore(); }
+    else if(p.k === 'gold') drawCoin(cx2,p.x,p.y,p.r,p.a,p.rot);
+    else if(p.k === 'heart') drawHeart(cx2,p.x,p.y,p.r,p.a);
+    else if(p.k === 'petal') drawPetal(cx2,p.x,p.y,p.r,p.a,p.rot);
+    else { cx2.save(); cx2.globalAlpha=p.a; cx2.fillStyle = p.k==='spark' ? '#fde68a' : '#86efac';
+           cx2.beginPath(); cx2.arc(p.x,p.y,p.r*0.3,0,6.283); cx2.fill(); cx2.restore(); }
+  }
+  requestAnimationFrame(loop);
+})();
+setInterval(function(){ spawn('petal', Math.random()*1080, -40, 1); }, 1400);
+/* Bui vang bay len lien tuc */
+setInterval(function(){ spawn('dust', 140 + Math.random()*800, 1240 + Math.random()*120, 1); }, 620);
+
+/* Nhip mo nen: Su Thay go nhe deu dan, doc lap hoan toan voi WebSocket */
+var rhythmOn = true;
+setInterval(function(){
+  if(!rhythmOn || document.hidden) return;
+  if(window.__zen) return;
+  softTap();
+}, 4000);
+
+/* Nhay mat ngau nhien */
+setInterval(function(){
+  if(window.__zen) return;
+  ['lid1','lid2'].forEach(function(id){
+    var el = $(id); if(!el) return;
+    el.classList.remove('blink'); void el.offsetWidth; el.classList.add('blink');
+  });
+}, 3800);
+
+/* ====================== 4. Hieu ung san khau ====================== */
+var merit = { shown:0, target:0 };
+(function tickMerit(){
+  if(Math.abs(merit.target - merit.shown) > 0.5){
+    merit.shown += (merit.target - merit.shown) * 0.16;
+    $('merit').textContent = fmt(merit.shown);
+  } else if(merit.shown !== merit.target){
+    merit.shown = merit.target; $('merit').textContent = fmt(merit.shown);
+  }
+  requestAnimationFrame(tickMerit);
+})();
+function setMerit(v){
+  if(typeof v !== 'number') return;
+  if(v > merit.target){
+    var m = $('merit'); m.classList.remove('bump'); void m.offsetWidth; m.classList.add('bump');
+  }
+  merit.target = v;
+  /* thanh tien trinh do su kien GOAL cua server dieu khien */
+}
+
+var RANKS = ['🥇','🥈','🥉'];
+function setTop(list){
+  var box = $('top3'); box.innerHTML = '';
+  for(var i=0;i<3;i++){
+    var d = (list && list[i]) || null;
+    var el = document.createElement('div');
+    el.className = 't3' + (d ? '' : ' empty');
+    el.innerHTML = '<span class="rk">'+RANKS[i]+'</span>' +
+      '<span class="nm">'+ esc(d ? d.name : 'Đang chờ đạo hữu…') +'</span>' +
+      '<span class="mv">'+ (d ? fmt(d.merit) : '0') +'</span>';
+    box.appendChild(el);
+  }
+}
+function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g, function(c){
+  return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]; }); }
+
+var bubbleTimer = null, typeTimer = null;
+function say(who, what, cls, ms, typed){
+  var b = $('bubble');
+  b.className = cls ? cls : '';
+  $('bWho').textContent = who;
+  clearInterval(typeTimer);
+  if(typed){
+    var el = $('bWhat'), i = 0; el.textContent = '';
+    typeTimer = setInterval(function(){
+      i += 2; el.textContent = what.slice(0, i);
+      if(i >= what.length) clearInterval(typeTimer);
+    }, 24);
+  } else {
+    $('bWhat').textContent = what;
+  }
+  b.classList.add('show');
+  clearTimeout(bubbleTimer);
+  bubbleTimer = setTimeout(function(){ b.classList.remove('show'); }, ms || 4200);
+}
+
+/* ---- Cam xuc Su Thay: normal / smug / love / shock ---- */
+var emoTimer = null;
+function setEmotion(name, ms){
+  var f = $('frog'); if(!f) return;
+  f.classList.remove('emo-smug','emo-love','emo-shock');
+  clearTimeout(emoTimer);
+  if(!name || name === 'normal') return;
+  f.classList.add('emo-' + name);
+  emoTimer = setTimeout(function(){
+    f.classList.remove('emo-smug','emo-love','emo-shock');
+  }, ms || 3000);
+}
+var shieldTimer = null;
+function shieldOn(ms){
+  var el = $('shield'); if(!el) return;
+  el.classList.add('on');
+  clearTimeout(shieldTimer);
+  shieldTimer = setTimeout(function(){ el.classList.remove('on'); }, ms || 10000);
+}
+function shieldFlare(){
+  var el = $('shield'); if(!el) return;
+  el.classList.add('on');
+  setTimeout(function(){ if(!shieldTimer) el.classList.remove('on'); }, 1400);
+}
+function boltFlash(){
+  var b = $('bolt'); if(!b) return;
+  b.classList.remove('go'); void b.offsetWidth; b.classList.add('go');
+}
+
+/* ---- Thanh muc tieu Gio Vang ---- */
+function setGoal(now, target){
+  if(!target) return;
+  var pct = Math.max(0, Math.min(100, now / target * 100));
+  $('barFill').style.width = pct + '%';
+  $('goalTx').textContent = 'Mục tiêu: ' + fmt(now) + ' / ' + fmt(target);
+}
+
+/* ---- Hieu ung san khau ---- */
+function flash(){ var f=$('flash'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); }
+function shake(){ var st=$('stage'); st.classList.remove('shake'); void st.offsetWidth; st.classList.add('shake'); }
+function wow(ms){ var f=$('frog'); f.classList.add('wow'); setTimeout(function(){ f.classList.remove('wow'); }, ms||1200); }
+function bow(){ var f=$('frog'); f.classList.remove('bow'); void f.offsetWidth; f.classList.add('bow'); }
+function goldRain(n){ for(var i=0;i<n;i++) spawn('gold', Math.random()*1080, -60 - Math.random()*300, 1); }
+
+var bannerTimer = null;
+function banner(l1, l2, l3, ms){
+  $('bn1').textContent = l1 || '';
+  $('bn2').textContent = l2 || '';
+  $('bn3').textContent = l3 || '';
+  $('banner').classList.add('on');
+  clearTimeout(bannerTimer);
+  bannerTimer = setTimeout(function(){ $('banner').classList.remove('on'); }, ms || 4600);
+}
+
+/* ---- Nhap dinh khi vang tuong tac ---- */
+var lastEventAt = Date.now(), zen = false;
+function wake(){
+  lastEventAt = Date.now();
+  if(zen){ zen = false; window.__zen = false; $('frog').classList.remove('zen'); $('stage').classList.remove('zen'); }
+}
+setInterval(function(){
+  if(!zen && Date.now() - lastEventAt > 150000){
+    zen = true; window.__zen = true;
+    $('frog').classList.add('zen'); $('stage').classList.add('zen');
+    say('Ếch Tiên Tôn', 'Ta đang bế quan nhập định… Đạo hữu gõ 1 để đánh thức ta nhé.', null, 9000);
+  }
+}, 3000);
+
+function popMerit(txt, x, y){
+  var el = document.createElement('div');
+  el.className = 'pop'; el.textContent = txt;
+  el.style.left = (x||520) + 'px'; el.style.top = (y||420) + 'px';
+  $('stage').appendChild(el);
+  setTimeout(function(){ el.remove(); }, 1300);
+}
+
+function feed(text, cls){
+  var box = $('feed');
+  var el = document.createElement('div');
+  el.className = 'fi ' + (cls||'');
+  el.textContent = text;
+  box.insertBefore(el, box.firstChild);
+  while(box.children.length > 4) box.removeChild(box.lastChild);
+  setTimeout(function(){ if(el.parentNode){ el.style.transition='opacity .5s'; el.style.opacity='0';
+    setTimeout(function(){ el.remove(); }, 500); } }, 11000);
+}
+
+var comboN = 0, comboTimer = null;
+function bumpCombo(){
+  comboN++;
+  var c = $('combo');
+  c.textContent = 'COMBO x' + comboN;
+  c.classList.add('on');
+  clearTimeout(comboTimer);
+  comboTimer = setTimeout(function(){ c.classList.remove('on'); comboN = 0; }, 2600);
+}
+
+/* Hanh dong go mo */
+function doBonk(pitch, vol){
+  var arm = $('armG'), mo = $('moG'), fr = $('frog'), rp = $('ripple');
+  arm.classList.add('swing');
+  setTimeout(function(){
+    arm.classList.remove('swing');
+    mo.classList.remove('hit'); void mo.offsetWidth; mo.classList.add('hit');
+    rp.classList.remove('go'); void rp.offsetWidth; rp.classList.add('go');
+    fr.classList.remove('nod'); void fr.offsetWidth; fr.classList.add('nod');
+    Audio2.mo(vol || 1, pitch || 1);
+    spawn('spark', 758, 1262, 14);
+  }, 95);
+}
+
+/* Go nhe giu nhip, khong cong duc, khong combo */
+function softTap(){
+  var arm = $('armG'), mo = $('moG'), fr = $('frog'), rp = $('ripple');
+  if(!arm || !mo) return;
+  arm.classList.add('swing');
+  setTimeout(function(){
+    arm.classList.remove('swing');
+    mo.classList.remove('hit'); void mo.offsetWidth; mo.classList.add('hit');
+    rp.classList.remove('go'); void rp.offsetWidth; rp.classList.add('go');
+    fr.classList.remove('nod'); void fr.offsetWidth; fr.classList.add('nod');
+    Audio2.mo(0.24, 1.02);
+    spawn('dust', 240, 1160, 3);
+  }, 95);
+}
+
+function highlightQR(){
+  $('ctaCard').classList.remove('hot'); void $('ctaCard').offsetWidth;
+  $('ctaCard').classList.add('hot');
+  Audio2.chime();
+}
+
+/* ====================== 5. Hang doi su kien ====================== */
+var queue = [], busy = false;
+function enqueue(ev, priority){ priority ? queue.unshift(ev) : queue.push(ev); pump(); }
+function pump(){
+  if(busy || !queue.length) return;
+  busy = true;
+  var ev = queue.shift();
+  try{ render(ev); }catch(e){ console.error(e); }
+  setTimeout(function(){ busy = false; pump(); }, ev.__gap || 420);
+}
+
+function render(ev){
+  var t = ev.type, p = ev.payload || {};
+  if(t === 'STATE'){ applyState(p); return; }
+  wake();
+
+  if(t === 'BONK'){
+    doBonk(0.96 + Math.random()*0.12, 1);
+    bumpCombo();
+    popMerit('+' + p.merit + (p.x > 1 ? ' x2' : ''), 460 + Math.random()*180, 430);
+    setMerit(p.total); setTop(p.top);
+    say(p.user, 'Cốc! +' + p.merit + ' công đức', null, 2300);
+    feed('🪵 ' + p.user + ' gõ mõ  +' + p.merit);
+    ev.__gap = 320;
+    return;
+  }
+
+  if(t === 'FORTUNE'){
+    Audio2.chime();
+    spawn('spark', 540, 820, 24);
+    setMerit(p.total); setTop(p.top);
+    popMerit('+' + p.merit, 560, 420);
+    say('Quẻ cho ' + p.user, p.text, 'fortune', 9000, true);
+    feed('🎋 ' + p.user + ' xin quẻ  +' + p.merit, 'f');
+    Audio2.speak(p.text);
+    ev.__gap = 900;
+    return;
+  }
+
+  if(t === 'GIFT'){
+    if(window.npcGift) window.npcGift(4000);
+    try{ Audio2.bell(0.75); }catch(e){}
+    var tier = p.tier || 'troll';
+    setMerit(p.total); setTop(p.top);
+    popMerit('+' + p.merit + (p.x > 1 ? ' x2' : ''), 500, 380);
+    feed('🎁 ' + p.user + ' tặng ' + p.count + ' ' + p.gift + '  +' + p.merit, 'g');
+
+    /* Qua 1 xu -> SET TROLL */
+    if(tier === 'troll'){
+      if(p.shield){
+        shieldFlare(); setEmotion('smug', 3600); Audio2.chime();
+        spawn('spark', 540, 760, 30);
+        say('🛡️ Hộ Thể Linh Quang', 'Sét của đạo hữu ' + p.user + ' dội ngược rồi! Ta có hộ thể.', 'gift', 5000);
+        Audio2.speak('Hộ thể linh quang đỡ trọn! Sét của đạo hữu ' + p.user + ' dội ngược rồi.');
+      } else {
+        boltFlash(); flash(); shake(); Audio2.thunder();
+        setEmotion('shock', 3600);
+        say('⚡ ' + p.user, 'Khá lắm! Đạo hữu nào thả sét phá đạo tràng của ta thế này!', 'gift', 5000);
+        Audio2.speak('Khá lắm! Đạo hữu ' + p.user + ' thả sét phá đạo tràng của ta!');
+      }
+      ev.__gap = 1300;
+      return;
+    }
+
+    /* Qua 10-99 xu -> KHIEN HO PHAP */
+    if(tier === 'shield'){
+      Audio2.bell(1); shieldOn(10000); setEmotion('smug', 10000);
+      goldRain(70); flash(); bow();
+      banner('KHIÊN HỘ PHÁP', p.user, 'Hộ thân 10 giây', 4400);
+      say('🛡️ ' + p.user, 'Đa tạ đạo hữu đã tặng ' + p.count + ' ' + p.gift + '! Hộ thể linh quang đã bật, 10 giây này sét đánh cũng vô dụng.', 'gift', 6000);
+      Audio2.speak('Đa tạ đạo hữu ' + p.user + ' đã tặng ' + p.gift + '. Hộ thể linh quang đã bật!');
+      ev.__gap = 1600;
+      return;
+    }
+
+    /* Qua tu 100 xu -> DAI LE CHUA ECH */
+    Audio2.fanfare();
+    [300, 1200, 2100].forEach(function(d){ setTimeout(function(){ Audio2.bell(1.25); }, d); });
+    flash(); shake(); goldRain(220); wow(4200); bow();
+    setEmotion('smug', 4200);
+    $('aura').classList.add('on');
+    setTimeout(function(){ $('aura').classList.remove('on'); }, 6000);
+    banner('ĐẠI ĐẠO HỮU HỘ ĐẠO', p.user, p.count + ' ' + p.gift + ' · +' + fmt(p.merit) + ' công đức', 7000);
+    say('🏆 ĐẠI LỄ ĐẠO TRÀNG', 'Cả đạo tràng nghiêng mình tạ ơn đại đạo hữu ' + p.user + '! Ba hồi chuông vang danh người.', 'gift', 7000);
+    Audio2.speak('Đại lễ đạo tràng! Cả Chùa Ếch nghiêng mình tạ ơn đại đạo hữu ' + p.user + '!');
+    for(var gi2=0; gi2<10; gi2++){
+      (function(k){ setTimeout(function(){ doBonk(1 + k*0.05, 0.85); bumpCombo(); }, 2400 + k*150); })(gi2);
+    }
+    ev.__gap = 2600;
+    return;
+  }
+
+  if(t === 'HIGHLIGHT_QR'){
+    highlightQR();
+    var qrLine = p.text || ('Đạo hữu ' + (p.user||'') + ' quét mã QR góc trái màn hình, hoặc mở Telegram @ChuaEchFrogBot để nhập môn Chùa Ếch nhé.');
+    say('Ếch Tiên Tôn ➜ ' + (p.user||'Đạo hữu'), qrLine, null, 6500);
+    feed('📲 ' + (p.user||'Đạo hữu') + ' hỏi đường nhập môn', 'g');
+    Audio2.speak(qrLine);
+    ev.__gap = 700;
+    return;
+  }
+
+  if(t === 'CHAT_MSG'){
+    feed('💬 ' + p.user + ': ' + p.text);
+    if(p.reply){
+      say('Ếch Tiên Tôn ➜ ' + p.user, p.reply, 'reply', 6000, true);
+      Audio2.speak(p.reply);
+      ev.__gap = 900;
+    } else {
+      say(p.user, p.text, null, 3600);
+      ev.__gap = 520;
+    }
+    return;
+  }
+
+  if(t === 'WELCOME'){
+    spawn('petal', 540, 700, 10);
+    say('Ếch Tiên Tôn', 'Hữu duyên thiên lý. Chào đạo hữu ' + p.user + ' vừa bước vào đạo tràng!', null, 4000);
+    feed('👋 ' + p.user + ' vừa vào chùa');
+    Audio2.speak('Hữu duyên thiên lý, chào đạo hữu ' + p.user);
+    ev.__gap = 700;
+    return;
+  }
+
+  if(t === 'MILESTONE'){
+    Audio2.bell(1.2);
+    flash(); shake(); wow(2400); bow();
+    goldRain(160);
+    $('aura').classList.add('on');
+    setTimeout(function(){ $('aura').classList.remove('on'); }, 6000);
+    setMerit(p.total); setTop(p.top);
+    banner('ĐẠI LỄ MỪNG CÔNG ĐỨC', fmt(p.level), 'Cả đạo tràng đồng thanh tụng kinh!', 6000);
+    say('Ếch Tiên Tôn', 'Đạo tràng đã tích đủ ' + fmt(p.level) + ' công đức! Đa tạ toàn thể đạo hữu.', 'gift', 6500);
+    feed('🎊 Đạt mốc ' + fmt(p.level) + ' công đức!', 'g');
+    Audio2.speak('Đạo tràng đã tích đủ ' + fmt(p.level) + ' công đức. Đa tạ toàn thể đạo hữu!');
+    for(var mi=0; mi<8; mi++){
+      (function(k){ setTimeout(function(){ doBonk(1 + k*0.06, 0.85); }, 900 + k*160); })(mi);
+    }
+    ev.__gap = 2600;
+    return;
+  }
+
+  if(t === 'GROUP_COMBO'){
+    flash(); shake();
+    goldRain(60);
+    banner('ĐẠI HỢP LỰC', p.count + ' ĐẠO HỮU', 'Cùng gõ mõ một nhịp!', 4000);
+    say('Ếch Tiên Tôn', 'Hay lắm! ' + p.count + ' đạo hữu cùng gõ một nhịp, linh khí dội cả động phủ!', null, 4500);
+    Audio2.speak('Hay lắm! ' + p.count + ' đạo hữu cùng gõ một nhịp!');
+    for(var gi=0; gi<6; gi++){
+      (function(k){ setTimeout(function(){ doBonk(1 + k*0.07, 0.8); bumpCombo(); }, k*130); })(gi);
+    }
+    ev.__gap = 1600;
+    return;
+  }
+
+  if(t === 'SOCIAL'){
+    setMerit(p.total); setTop(p.top);
+    spawn('heart', 540, 1000, 8);
+    say('Ếch Tiên Tôn', 'Cảm ơn ' + p.user + ' đã ' + (p.kind === 'follow' ? 'theo dõi' : 'chia sẻ') + ' đạo tràng! +' + p.merit, null, 2800);
+    feed((p.kind === 'follow' ? '➕ ' : '🔁 ') + p.user + '  +' + p.merit);
+    ev.__gap = 420;
+    return;
+  }
+
+  if(t === 'IDLE_ACT'){
+    if(p.act === 'bonk'){
+      doBonk(0.95 + Math.random()*0.14, 0.9);
+      say('Ếch Tiên Tôn', p.text, null, 5200);
+    } else if(p.act === 'qr'){
+      highlightQR();
+      say('Ếch Tiên Tôn', p.text, null, 6000);
+    } else {
+      say('Ếch Tiên Tôn', p.text, null, 6500, true);
+      spawn('petal', 540, 760, 4);
+    }
+    Audio2.speak(p.text);
+    ev.__gap = 900;
+    return;
+  }
+
+  if(t === 'GOLDEN_START'){
+    goldenEndAt = Date.now() + (p.seconds||60)*1000;
+    $('goldveil').classList.add('on');
+    Audio2.bell(1.1); flash(); goldRain(120); wow(2600);
+    banner('🌈 MƯA LỘC', 'x2 CÔNG ĐỨC', 'Gõ mõ ngay — chỉ 60 giây!', 5200);
+    say('Ếch Tiên Tôn', 'Linh khí triều dâng! Trong 60 giây này gõ mõ và xem thiên cơ đều nhân đôi công đức. Mau lên đạo hữu!', 'gift', 6500);
+    feed('🌈 MƯA LỘC x2 bắt đầu!', 'g');
+    Audio2.speak('Linh khí triều dâng! Sáu mươi giây nhân đôi công đức. Gõ mõ mau lên đạo hữu!');
+    ev.__gap = 1800;
+    return;
+  }
+
+  if(t === 'GOLDEN_END'){
+    goldenEndAt = 0;
+    nextGoldenAt = Date.now() + (p.nextIn || 0);
+    $('goldveil').classList.remove('on');
+    setMerit(p.total);
+    say('Ếch Tiên Tôn', 'Linh khí đã tản. Đạo hữu nào lỡ thì đợi triều sau nhé.', null, 4000);
+    feed('Mưa lộc đã khép lại');
+    ev.__gap = 700;
+    return;
+  }
+
+  if(t === 'LEVEL_UP'){
+    Audio2.chime(); flash(); goldRain(45); wow(2000);
+    setMerit(p.total); setTop(p.top);
+    banner('THĂNG CẤP', p.user, p.title, 5000);
+    say('Ếch Tiên Tôn', 'Chúc mừng ' + p.user + ' đột phá lên ' + p.title + '!', 'gift', 5500);
+    feed('⬆️ ' + p.user + ' → ' + p.title, 'g');
+    Audio2.speak('Chúc mừng đạo hữu ' + p.user + ' đột phá lên ' + p.title);
+    ev.__gap = 1500;
+    return;
+  }
+
+  if(t === 'LUCKY'){
+    Audio2.chime(); goldRain(40); spawn('spark', 540, 820, 26);
+    setMerit(p.total); setTop(p.top);
+    say('🎁 Thầy ban lộc', p.user + ' được Thầy tặng ' + p.merit + ' công đức. Duyên tới bất chợt!', 'gift', 5200);
+    feed('🍀 ' + p.user + ' trúng lộc +' + p.merit, 'g');
+    Audio2.speak('Ta ban lộc cho đạo hữu ' + p.user + '. Được tặng ' + p.merit + ' công đức!');
+    ev.__gap = 1300;
+    return;
+  }
+
+  if(t === 'RESET'){
+    merit.shown = 0; merit.target = 0;
+    $('merit').textContent = '0';
+    setTop([]); setGoal(0, 500);
+    $('feed').innerHTML = '';
+    say('Ếch Tiên Tôn', 'Phiên mới bắt đầu. Công đức về không, mời đạo hữu gõ mõ.', null, 4000);
+    ev.__gap = 300;
+    return;
+  }
+
+  if(t === 'GOAL'){ setGoal(p.now, p.target); ev.__gap = 40; return; }
+
+  if(t === 'LIKE_MERIT'){
+    setMerit(p.total); setTop(p.top);
+    setEmotion('love', 3200);
+    spawn('heart', 540, 1000, 14);
+    popMerit('+' + p.merit, 600, 460);
+    feed('💖 ' + p.user + ' thả tim  +' + p.merit);
+    ev.__gap = 300;
+    return;
+  }
+
+  if(t === 'LIKE'){ spawn('heart', 120 + Math.random()*840, 1300, Math.min(10, p.count||1));
+    if((p.count||0) >= 5) setEmotion('love', 2200);
+    ev.__gap = 60; return; }
+  if(t === 'MEMBER'){ feed('👋 ' + p.user + ' vừa vào chùa'); ev.__gap = 200; return; }
+  if(t === 'GIFT_STREAK'){ doBonk(1.1, 0.6); ev.__gap = 120; return; }
+}
+
+function applyState(s){
+  if(!s) return;
+  if(s.goal && s.goal.target) setGoal(s.goal.now, s.goal.target);
+  if(s.shield) shieldOn(9000);
+  if(s.golden && s.goldenLeftMs > 0){ goldenEndAt = Date.now() + s.goldenLeftMs; }
+  else if(s.nextGoldenMs > 0){ goldenEndAt = 0; nextGoldenAt = Date.now() + s.nextGoldenMs; }
+  setMerit(s.merit || 0);
+  setTop(s.top || []);
+  var dot = $('dot'), tx = $('statusTx');
+  var tk = (s.tiktok && s.tiktok.status) || '';
+  var sim = s.simulator && s.simulator.on;
+  dot.className = 'dot' + (tk === 'connected' ? ' live' : (sim ? ' sim' : ''));
+  if(tk === 'connected') tx.textContent = 'LIVE @' + (s.tiktok.user || '') + (s.viewers ? ' · ' + fmt(s.viewers) + ' 👀' : '');
+  else if(sim) tx.textContent = 'MÔ PHỎNG (nhấn T để tắt)';
+  else if(tk === 'connecting') tx.textContent = 'Đang kết nối TikTok…';
+  else tx.textContent = 'Chờ Live @' + ((s.tiktok && s.tiktok.user) || 'frogvufx');
+}
+
+/* ---- Dong ho Mua Loc ---- */
+var goldenEndAt = 0, nextGoldenAt = 0;
+function mmss(ms){
+  var t = Math.max(0, Math.round(ms/1000));
+  return Math.floor(t/60) + ':' + ('0' + (t%60)).slice(-2);
+}
+setInterval(function(){
+  var el = $('golden'); if(!el) return;
+  var now = Date.now();
+  if(goldenEndAt > now){
+    el.classList.add('on');
+    el.textContent = '🌈 MƯA LỘC x2 · ' + Math.ceil((goldenEndAt-now)/1000) + 's';
+  } else {
+    el.classList.remove('on');
+    $('goldveil').classList.remove('on');
+    el.textContent = nextGoldenAt > now ? 'Mưa Lộc sau ' + mmss(nextGoldenAt-now) : 'Mưa Lộc sắp tới';
+  }
+}, 500);
+
+/* ====================== 6. WebSocket ====================== */
+var ws = null, backoff = 1000;
+function connect(){
+  var url = (location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + '/ws';
+  try{ ws = new WebSocket(url); }catch(e){ setTimeout(connect, 2000); return; }
+  ws.onopen = function(){ backoff = 1000; };
+  ws.onmessage = function(e){
+    var m; try{ m = JSON.parse(e.data); }catch(_){ return; }
+    enqueue(m, m.type === 'GIFT');
+  };
+  ws.onclose = function(){
+    $('dot').className = 'dot';
+    $('statusTx').textContent = 'Mất kết nối server…';
+    setTimeout(connect, backoff);
+    backoff = Math.min(6000, backoff * 1.6);
+  };
+  ws.onerror = function(){ try{ ws.close(); }catch(_){} };
+}
+connect();
+fetch('/api/state').then(function(r){ return r.json(); }).then(applyState).catch(function(){});
+
+/* ---- Nut mo khoa am thanh: 1 cu click trong TikTok Live Studio la du ---- */
+(function(){
+  var btn = $('unlockBtn');
+  if(!btn) return;
+  btn.addEventListener('click', function(){
+    Audio2.unlock();
+    setTimeout(function(){
+      softTap();
+      Audio2.speak('Nam mô A Di Đà Ếch. Âm thanh đã sẵn sàng.');
+      if(Audio2.isReady()) btn.classList.remove('on');
+    }, 120);
+  });
+  setInterval(function(){
+    var ok = Audio2.isReady();
+    if(ok) btn.classList.remove('on'); else btn.classList.add('on');
+  }, 1000);
+})();
+
+/* ====================== 7. Phim tat ====================== */
+function toast(msg){
+  var t = $('toast'); t.textContent = msg; t.classList.add('on');
+  setTimeout(function(){ t.classList.remove('on'); }, 1600);
+}
+function fire(type, extra){
+  var body = Object.assign({ type:type, user:'Thí Chủ Thử Nghiệm' }, extra||{});
+  fetch('/api/event', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body) })
+    .catch(function(){});
+}
+window.addEventListener('keydown', function(e){
+  var k = (e.key||'').toLowerCase();
+  if(k === 't'){
+    fetch('/api/sim', { method:'POST', headers:{'Content-Type':'application/json'}, body:'{}' })
+      .then(function(r){ return r.json(); })
+      .then(function(j){ toast(j.simulator && j.simulator.on ? 'Đã BẬT mô phỏng' : 'Đã TẮT mô phỏng'); })
+      .catch(function(){ toast('Không gọi được server'); });
+  }
+  else if(k === 'm'){ Audio2.setMuted(!Audio2.isMuted()); toast(Audio2.isMuted() ? 'Đã tắt tiếng' : 'Đã bật tiếng'); }
+  else if(k === 's'){ $('safe').classList.toggle('on'); $('hud').classList.toggle('on'); }
+  else if(k === 'b'){ rhythmOn = !rhythmOn; toast(rhythmOn ? 'Đã BẬT nhịp mõ nền' : 'Đã TẮT nhịp mõ nền'); }
+  else if(k === '['){ Audio2.setMusicVol(Audio2.musicVol() - 0.06); toast('Nhạc nền: ' + Math.round(Audio2.musicVol()*100/0.5) + '%'); }
+  else if(k === ']'){ Audio2.setMusicVol(Audio2.musicVol() + 0.06); toast('Nhạc nền: ' + Math.round(Audio2.musicVol()*100/0.5) + '%'); }
+  else if(k === '1'){ fire('WELCOME', { user:'Đạo Hữu Mới Tới' }); }
+  else if(k === '2'){ fire('BONK'); }
+  else if(k === '3'){ fire('GIFT', { gift:'Rose', count:30 }); }
+  else if(k === '4'){ fire('FORTUNE'); }
+  else if(k === '5'){ fire('HIGHLIGHT_QR'); }
+  else if(k === '6'){ fire('CHAT_MSG', { user:'Đạo Hữu Hàng Xóm', text:'cách chơi game thế nào đạo hữu' }); }
+  else if(k === '7'){ fire('MILESTONE'); }
+  else if(k === '8'){ fire('GROUP_COMBO', { count:7 }); }
+});
+
+/* ====================== 8. PWA ====================== */
+if('serviceWorker' in navigator){
+  window.addEventListener('load', function(){
+    navigator.serviceWorker.register('/sw.js').catch(function(){});
+  });
+}
+window.addEventListener('beforeinstallprompt', function(e){
+  e.preventDefault(); window.__installPrompt = e;
+  $('qrImg').style.cursor = 'pointer';
+  $('qrImg').addEventListener('click', function(){
+    if(window.__installPrompt){ window.__installPrompt.prompt(); window.__installPrompt = null; }
+  });
+});
+})();
+</script>
+</body>
+</html>
