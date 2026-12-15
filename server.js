@@ -529,7 +529,8 @@ function handleQr(user) {
 function handleChat(user, text) {
   markActivity();
   const clean = String(text).slice(0, 160);
-  broadcast('CHAT_MSG', { user, text: clean, reply: findReply(clean, user), total: state.merit });
+  const reply = canSpeak('chat') ? findReply(clean, user) : null;
+  broadcast('CHAT_MSG', { user, text: clean, reply, total: state.merit });
 }
 
 function handleGift(user, giftName, count, value) {
@@ -592,6 +593,20 @@ function checkGroupCombo(user) {
     recentBonkers.clear();
     broadcast('GROUP_COMBO', { count: n, total: state.merit });
   }
+}
+
+/* ---- Chan bot luong doc thoai khi binh luan do ve qua day ----
+   Van tinh du cong duc va van hien len feed; chi gioi han phan NPC mo mieng. */
+const SPEAK_GAP = { chat: 2800, bonk: 1500, fortune: 2200, qr: 4000 };
+const lastSpokeAt = {};
+let lastAnySpeak = 0;
+function canSpeak(kind) {
+  const now = Date.now();
+  if (now - lastAnySpeak < 1200) return false;              // tran chung
+  if (now - (lastSpokeAt[kind] || 0) < (SPEAK_GAP[kind] || 2000)) return false;
+  lastSpokeAt[kind] = now;
+  lastAnySpeak = now;
+  return true;
 }
 
 function routeComment(user, text) {
