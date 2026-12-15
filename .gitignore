@@ -1,0 +1,8 @@
+node_modules/
+data/
+*.log
+
+# Khong bao gio day len: file tai khoan / thong tin dang nhap
+TAI-KHOAN.txt
+*.env
+.env*
