@@ -351,29 +351,21 @@
     transform:scale(1);transform-origin:50% 62%;
     transition:transform .45s cubic-bezier(.22,1,.36,1);will-change:transform}
   #npcWrap.react{transform:scale(1.03)}
-  #npcImg{position:absolute;inset:0;width:1080px;height:1920px;object-fit:contain;
-    pointer-events:none;opacity:0;will-change:transform,filter;
-    transition:opacity .35s ease;
-    filter:drop-shadow(0 0 30px rgba(22,242,179,.30)) drop-shadow(0 26px 44px rgba(0,0,0,.6));
-    animation:npcBreathe 4s ease-in-out infinite}
-  #npcImg.on{opacity:1}
+  /* Hai lop anh chong len nhau, chuyen trang thai bang opacity (GPU lo, gan nhu mien phi).
+     Truoc day doi npc.src moi lan noi -> giai ma lai anh 2 trieu diem anh, rat nang. */
+  #npcWrap img{position:absolute;inset:0;width:1080px;height:1920px;object-fit:contain;
+    pointer-events:none;opacity:0;
+    /* Bo loc TINH: trinh duyet tinh mot lan roi cache. Khong bao gio animate filter o day. */
+    filter:drop-shadow(0 22px 40px rgba(0,0,0,.6));
+    transition:opacity .28s ease;
+    animation:npcBreathe 4s ease-in-out infinite;
+    will-change:transform,opacity}
+  body.hasnpc            #npcIdle {opacity:1}
+  body.hasnpc.npc-react  #npcIdle {opacity:0}
+  body.hasnpc.npc-react  #npcReact{opacity:1}
   @keyframes npcBreathe{
     0%,100%{transform:translateY(0)     scale(1)}
     50%    {transform:translateY(-4px)  scale(1.015)}}
-  #npcImg.talk{animation:npcBreathe 4s ease-in-out infinite,
-                         npcTalkGlow .5s ease-in-out infinite alternate}
-  @keyframes npcTalkGlow{
-    from{filter:drop-shadow(0 0 26px rgba(22,242,179,.32)) drop-shadow(0 26px 44px rgba(0,0,0,.6))}
-    to  {filter:drop-shadow(0 0 58px rgba(22,242,179,.85))
-                drop-shadow(0 0 120px rgba(22,242,179,.34))
-                drop-shadow(0 26px 44px rgba(0,0,0,.6))}}
-  #npcImg.gift{animation:npcBreathe 4s ease-in-out infinite,
-                         npcGiftGlow .42s ease-in-out infinite alternate}
-  @keyframes npcGiftGlow{
-    from{filter:drop-shadow(0 0 40px rgba(255,215,0,.55)) drop-shadow(0 26px 44px rgba(0,0,0,.6))}
-    to  {filter:drop-shadow(0 0 96px rgba(255,215,0,1))
-                drop-shadow(0 0 180px rgba(255,215,0,.45))
-                drop-shadow(0 26px 44px rgba(0,0,0,.6))}}
 
   /* Hao quang xanh ngoc quanh quyen sach */
   #bookGlow{position:absolute;left:252px;top:1074px;width:576px;height:392px;z-index:11;
@@ -382,10 +374,13 @@
       rgba(22,242,179,.42), rgba(22,242,179,.13) 46%, rgba(22,242,179,0) 72%);
     animation:bookPulse 3.4s ease-in-out infinite;transition:opacity .5s ease}
   body.hasnpc #bookGlow{opacity:1}
+  body.npc-react #bookGlow{animation-duration:1.6s}
+  body.npc-gift  #bookGlow{animation-duration:1s;
+    background:radial-gradient(ellipse at center,
+      rgba(255,215,0,.52), rgba(255,215,0,.17) 46%, rgba(255,215,0,0) 72%)}
   @keyframes bookPulse{
     0%,100%{filter:brightness(.72);transform:scale(.97)}
     50%    {filter:brightness(1.25);transform:scale(1.04)}}
-  #npcWrap.react ~ #bookGlow{animation-duration:1.5s}
 
   /* Lop 3: linh khi tren nen den, loc bang screen */
   #fxAura{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover;z-index:13;
@@ -437,7 +432,7 @@
     <div class="mist m1"></div><div class="mist m2"></div>
   </div>
   <!-- 1b) NHAN VAT NPC (idle / react) -->
-  <div id="npcWrap"><img id="npcImg" alt="" /></div>
+  <div id="npcWrap"><img id="npcIdle" alt="" /><img id="npcReact" alt="" /></div>
   <div id="bookGlow"></div>
 
   <canvas id="fx" width="1080" height="1920"></canvas>
@@ -1174,7 +1169,7 @@ $('enter').addEventListener('click', function(){
 /* ============ LOP TAI NGUYEN: nen video / nhan vat / khung / phu de ============ */
 (function(){
   var ASSET = '/assets/canva/';
-  var npc   = $('npcImg'), frame = $('uiFrame'), vid = $('bgLoop'), subs = $('subs');
+  var frame = $('uiFrame'), vid = $('bgLoop'), subs = $('subs');
   var sTx   = subs ? subs.querySelector('.sTx') : null;
   var sWho  = subs ? subs.querySelector('.sWho') : null;
 
@@ -1213,43 +1208,40 @@ $('enter').addEventListener('click', function(){
   }
 
   /* --- nhan vat: idle / talk / gift --- */
-  var FILES = { idle:'char_idle.png', talk:'char_react.png', gift:'char_react.png' };
-  var ready = {}, npcOk = false, giftUntil = 0, giftTimer = null;
-  Object.keys(FILES).forEach(function(k){
-    var im = new Image();
-    im.onload = function(){
-      ready[k] = im.src;
-      if(k === 'idle' && npc){
-        npc.src = im.src; npc.classList.add('on');
-        npcOk = true; document.body.classList.add('hasnpc');
-      }
-    };
-    im.onerror = function(){
+  var FILES = { idle:'char_idle.png', react:'char_react.png' };
+  var npcOk = false, giftUntil = 0, giftTimer = null, curState = 'idle';
+  [['idle', $('npcIdle')], ['react', $('npcReact')]].forEach(function(pair){
+    var k = pair[0], el = pair[1];
+    if(!el) return;
+    el.onload  = function(){ npcOk = true; document.body.classList.add('hasnpc'); };
+    el.onerror = function(){
       try{ console.warn('[Chua Ech] Thieu assets/canva/' + FILES[k] + ' — dung mascot SVG san co.'); }catch(e){}
     };
-    im.src = ASSET + FILES[k];
+    el.src = ASSET + FILES[k];
   });
 
+  function applyState(st){
+    var b = document.body, w = $('npcWrap');
+    b.classList.toggle('npc-react', st !== 'idle');
+    b.classList.toggle('npc-gift',  st === 'gift');
+    if(w) w.classList.toggle('react', st !== 'idle');
+  }
   window.npcState = function(st){
-    if(!npcOk || !npc) return;
+    if(!npcOk) return;
     if(Date.now() < giftUntil && st !== 'gift') return;
-    var src = ready[st] || ready.idle;
-    if(src && npc.getAttribute('src') !== src) npc.src = src;
-    npc.classList.remove('talk','gift');
-    if(st === 'talk' || st === 'gift') npc.classList.add(st);
-    var wrap = $('npcWrap');
-    if(wrap){ if(st === 'idle') wrap.classList.remove('react'); else wrap.classList.add('react'); }
+    if(st === curState) return;          /* dang o trang thai nay roi -> khong lam gi */
+    curState = st;
+    applyState(st);
   };
   window.npcGift = function(ms){
     if(!npcOk) return;
     ms = ms || 4000;
     giftUntil = Date.now() + ms;
-    var src = ready.gift || ready.idle;
-    if(src && npc.getAttribute('src') !== src) npc.src = src;
-    npc.classList.remove('talk'); npc.classList.add('gift');
-    var wrap = $('npcWrap'); if(wrap) wrap.classList.add('react');
+    curState = 'gift'; applyState('gift');
     clearTimeout(giftTimer);
-    giftTimer = setTimeout(function(){ giftUntil = 0; window.npcState('idle'); }, ms);
+    giftTimer = setTimeout(function(){
+      giftUntil = 0; curState = 'idle'; applyState('idle');
+    }, ms);
   };
 
   /* --- phu de dong --- */
@@ -1539,13 +1531,48 @@ function highlightQR(){
 
 /* ====================== 5. Hang doi su kien ====================== */
 var queue = [], busy = false;
-function enqueue(ev, priority){ priority ? queue.unshift(ev) : queue.push(ev); pump(); }
+/* Su kien "nhe" — duoc phep bo bot khi binh luan do ve qua day.
+   Qua tang / moc cong duc / thang canh gioi KHONG bao gio bi bo. */
+var LIGHT = { CHAT_MSG:1, BONK:1, FORTUNE:1, HIGHLIGHT_QR:1, SOCIAL:1, WELCOME:1 };
+var QMAX = 10;
+
+function enqueue(ev, priority){
+  ev.__at = Date.now();
+  priority ? queue.unshift(ev) : queue.push(ev);
+
+  /* Gop cac nhip mo lien tiep thanh mot, khoi xep hang tung cai */
+  if(ev.type === 'BONK'){
+    var first = null, extra = 0;
+    for(var i = 0; i < queue.length; i++){
+      if(queue[i].type !== 'BONK') continue;
+      if(first) extra++; else first = queue[i];
+    }
+    if(extra){
+      queue = queue.filter(function(q){ return q.type !== 'BONK' || q === first; });
+      first.__merged = (first.__merged || 1) + extra;
+      if(ev.payload && first.payload) first.payload.total = ev.payload.total;
+    }
+  }
+
+  /* Vuot tran -> bo nhung su kien nhe cu nhat, giu nguyen su kien quan trong */
+  var over = queue.length - QMAX;
+  for(var j = 0; j < queue.length && over > 0; ){
+    if(LIGHT[queue[j].type]){ queue.splice(j, 1); over--; }
+    else j++;
+  }
+  pump();
+}
+
 function pump(){
   if(busy || !queue.length) return;
   busy = true;
   var ev = queue.shift();
+  /* Su kien nam cho qua lau thi chi hien thi, khong doc thoai nua */
+  ev.__stale = (Date.now() - (ev.__at || 0)) > 6000;
   try{ render(ev); }catch(e){ console.error(e); }
-  setTimeout(function(){ busy = false; pump(); }, ev.__gap || 420);
+  var gap = ev.__gap || 420;
+  if(queue.length > 3) gap = Math.max(130, gap * 0.3);   /* don hang thi tra hang nhanh len */
+  setTimeout(function(){ busy = false; pump(); }, gap);
 }
 
 function render(ev){
@@ -1558,8 +1585,8 @@ function render(ev){
     bumpCombo();
     popMerit('+' + p.merit + (p.x > 1 ? ' x2' : ''), 460 + Math.random()*180, 430);
     setMerit(p.total); setTop(p.top);
-    say(p.user, 'Cốc! +' + p.merit + ' công đức', null, 2300);
-    feed('🪵 ' + p.user + ' gõ mõ  +' + p.merit);
+    say(p.user, 'Cốc! +' + p.merit + ' công đức' + (ev.__merged > 1 ? '  ×' + ev.__merged : ''), null, 2300);
+    feed('🪵 ' + p.user + ' gõ mõ  +' + p.merit + (ev.__merged > 1 ? '  (×' + ev.__merged + ')' : ''));
     ev.__gap = 320;
     return;
   }
@@ -1641,7 +1668,7 @@ function render(ev){
 
   if(t === 'CHAT_MSG'){
     feed('💬 ' + p.user + ': ' + p.text);
-    if(p.reply){
+    if(p.reply && !ev.__stale){
       say('Ếch Tiên Tôn ➜ ' + p.user, p.reply, 'reply', 6000, true);
       Audio2.speak(p.reply);
       ev.__gap = 900;
